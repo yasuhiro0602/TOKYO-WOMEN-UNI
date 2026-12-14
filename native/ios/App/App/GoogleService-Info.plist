@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>649850299475-il0oind8vovhp7vis9np4aojo0uqhlnm.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.649850299475-il0oind8vovhp7vis9np4aojo0uqhlnm</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAy7apLz-agZMXeyf0nt1rWhQ6i-4RbRng</string>
+	<key>GCM_SENDER_ID</key>
+	<string>649850299475</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.tokyowomens.mikata</string>
+	<key>PROJECT_ID</key>
+	<string>tokyo-womens-no-mikata</string>
+	<key>STORAGE_BUCKET</key>
+	<string>tokyo-womens-no-mikata.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:649850299475:ios:3100ff1d1cf1e7c342d2a6</string>
+</dict>
+</plist>

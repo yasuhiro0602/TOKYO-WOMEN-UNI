@@ -1,0 +1,8 @@
+node_modules/
+www/
+ios/App/App/public/
+android/app/src/main/assets/public/
+*.p12
+*.p8
+*.mobileprovision
+.DS_Store

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Refresh native/www/ from the current master web build (master10).
+# Refresh native/www/ from the current master web build (master12).
 #
 # Premise (checklist item 3 — verify every time): the web build is NOT a
 # single index.html. index.html loads courses-light.js, courses-rich-1..9.js
@@ -12,7 +12,7 @@
 #   - sw.js               (service workers are not used inside Capacitor)
 #   - manifest.webmanifest (PWA manifest, ignored by the native shells)
 #
-# Source resolution: $WEB_SRC if set; else ../../master10 (this workspace);
+# Source resolution: $WEB_SRC if set; else ../../master12 (this workspace);
 # else ../ (repo layout, web assets at repo root).
 set -euo pipefail
 
@@ -21,8 +21,8 @@ WWW_DIR="$NATIVE_DIR/www"
 
 if [ -n "${WEB_SRC:-}" ]; then
   SRC="$WEB_SRC"
-elif [ -f "$NATIVE_DIR/../../master10/index.html" ]; then
-  SRC="$(cd "$NATIVE_DIR/../../master10" && pwd)"
+elif [ -f "$NATIVE_DIR/../../master12/index.html" ]; then
+  SRC="$(cd "$NATIVE_DIR/../../master12" && pwd)"
 elif [ -f "$NATIVE_DIR/../index.html" ]; then
   SRC="$(cd "$NATIVE_DIR/.." && pwd)"
 else
@@ -33,9 +33,18 @@ echo "web source: $SRC"
 rm -rf "$WWW_DIR"
 mkdir -p "$WWW_DIR/icons"
 
-# Copy everything except the two exclusions. Full manifest, never partial.
-( cd "$SRC" && find . -type f \
-    ! -name 'sw.js' ! -name 'manifest.webmanifest' -print0 ) |
+# Copy the web assets only. Full manifest, never partial.
+# Repo layout caution: when SRC is the repo root it also contains native/
+# itself, .github/, README.md and patch_ios.py. Copying those made www/
+# swallow the whole native tree (427 files / 55MB) and the yotuya guard
+# below matched the guard literal inside www/native/sync-www.sh itself --
+# a self-referential false positive that failed CI on 2026-12-15. Prune
+# non-web directories and exclude non-web root files.
+( cd "$SRC" && find . \
+    \( -type d \( -name native -o -name .github -o -name .git -o -name node_modules \) -prune \) -o \
+    \( -type f \
+    ! -name 'sw.js' ! -name 'manifest.webmanifest' \
+    ! -name 'README.md' ! -name 'patch_ios.py' ! -name '.gitignore' -print0 \) ) |
 while IFS= read -r -d '' rel; do
   mkdir -p "$WWW_DIR/$(dirname "$rel")"
   cp "$SRC/$rel" "$WWW_DIR/$rel"
@@ -61,7 +70,7 @@ records=$(grep -o '"code":' "$WWW_DIR/courses-light.js" | wc -l)
 if [ "$records" -lt 3000 ]; then
   echo "ERROR: courses-light.js has only $records course records (expected 3539)" >&2; fail=1
 fi
-# Old-university Firebase must never ship (master10 separated the backend).
+# Old-university Firebase must never ship (master12 separated the backend).
 if grep -rq "yotuya-b7aa2" "$WWW_DIR"; then
   echo "ERROR: old Sophia Firebase projectId found in www/" >&2; fail=1
 fi

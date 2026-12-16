@@ -85,23 +85,34 @@ import UIKit
 /// presence beyond the last precise presence proof when the stay is
 /// closed by an off-campus fix instead.
 ///
-/// CLMonitor record reconciliation (master10, 2026-12-15 —
-/// SPEC-AUDIT-4UNIV 3d): CLMonitor (iOS 17+) runs ALONGSIDE the
-/// fences and SLC as an additive third source, in the crash-avoidance
-/// shape proven in the four-university packages:
-/// - a FRESH monitor name (`tokyowomens.campus.v1` — Tokyo Women's
-///   has never had a CLMonitor, so there are no legacy records, and
-///   this code contains NO deletion of any monitor or record),
-/// - creation is single-flight inside the CampusMonitorHelper actor
-///   (below), and the helper instance itself is created once on the
-///   main queue,
-/// - the JS side treats the first lastEvent it reads as a BASELINE
-///   only; later changes are reconciled against its own stored
-///   state and taken in as evidence at the event's own date.
-/// The fences remain the mainstay; the monitor is never a
-/// replacement, and it only runs under authorizedAlways (background
-/// record keeping needs Always; under WhenInUse the fences +
-/// requestState path cover the launch case).
+/// CLMonitor DISABLED (crash fix, 2026-12-16 — the Hosei final34
+/// shape): master10 (2026-12-15, SPEC-AUDIT-4UNIV 3d) ran CLMonitor
+/// (iOS 17+) ALONGSIDE the fences and SLC as an additive third
+/// source. That build crashed at launch on Yasuhiro's device, and
+/// every MIKATA launch crash so far has traced back to CLMonitor
+/// creation: Hosei builds 33–35 died inside CLMonitor.init
+/// (NSAssertionHandler failure, EXC_CRASH/SIGABRT — see the Hosei
+/// final34 notes), and Hosei was fixed on a real device by
+/// creating NO CLMonitor at all. Tokyo Women's creation code
+/// matches the audited Sophia shape, yet the device still
+/// crashes, so this build adopts the Hosei-proven form:
+/// - `clMonitorEnabled` below is a compile-time `false`, and
+///   every route that could reach CLMonitor creation funnels
+///   through `monitorGateClosed` (the constant, OR the runtime
+///   kill switch `campusFence.monitor.disabled.v1`). The
+///   CLMonitor code itself (helper actor, monitor name, event
+///   persistence) is kept intact and unreachable, so re-enabling
+///   is a one-line flip once a creation context is proven safe
+///   on a real device.
+/// - `getMonitorState` never creates a monitor while the gate is
+///   closed: it answers from the persisted last monitor event
+///   (normally state "unknown" / date 0, which the JS reconcile
+///   treats as "no data" and ignores), so the plugin API contract
+///   the Web side relies on is unchanged.
+/// - Attendance judgement continues entirely on the pre-CLMonitor
+///   path — CLCircularRegion fence entry/exit events + SLC wakes
+///   + the Web-side stay judgement (the master5/7/8 design) —
+///   which is exactly the configuration Hosei ships.
 @objc(CampusFencePlugin)
 public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {
     public let identifier = "CampusFencePlugin"
@@ -169,10 +180,27 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     /// events stream (state + the event's own date), used as a
     /// fallback when the record cannot be read.
     private let defaultsMonitorStateKey = "campusFence.clmonitorState.v1"
+
+    /// Crash fix (2026-12-16, Hosei final34 shape) — CLMonitor
+    /// DISABLED at the source level. This constant is a
+    /// compile-time `false`: while it stands, `monitorGateClosed`
+    /// is always true and no code path in this build creates a
+    /// CLMonitor. The CLMonitor code below is kept intact and
+    /// unreachable so re-enabling stays a one-line flip.
+    private static let clMonitorEnabled = false
+
+    /// True whenever CLMonitor must not be created or started:
+    /// the compile-time gate above is closed, or the runtime kill
+    /// switch was set (same key name as the sibling apps).
+    private var monitorGateClosed: Bool {
+        !Self.clMonitorEnabled
+            || UserDefaults.standard.bool(forKey: "campusFence.monitor.disabled.v1")
+    }
     /// CLMonitor helper holder, boxed as Any because the helper type
     /// is @available(iOS 17.0) while the deployment target is 15.0.
     /// Every access is inside an `if #available(iOS 17.0, *)` branch
     /// or an @available method (the round-56 isolation shape).
+    /// While the gate is closed the helper is never instantiated.
     private var monitorHelperHolder: Any?
     private var monitorActive = false
     /// Fresh monitor name (master10). Never reused from another app
@@ -467,7 +495,10 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
         if count > 0 {
             // SLC runs alongside the fences while attendance is on.
             syncSignificantLocationChanges()
-            // CLMonitor runs alongside as a third, additive source.
+            // CLMonitor would run alongside as a third, additive
+            // source, but the crash-fix gate keeps it off
+            // (startMonitorIfAppropriate returns immediately while
+            // the gate is closed).
             startMonitorIfAppropriate()
         }
         return count
@@ -749,13 +780,15 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
         // Keep SLC in lockstep: starts when permission arrives, stops
         // when it is revoked (master7).
         syncSignificantLocationChanges()
-        // CLMonitor starts once Always is granted (master10).
+        // CLMonitor starts once Always is granted (master10) —
+        // currently gated off by the crash fix; this call is a
+        // no-op while the gate is closed.
         if status == .authorizedAlways {
             startMonitorIfAppropriate()
         }
     }
 
-    // MARK: - CLMonitor (master10, iOS 17+)
+    // MARK: - CLMonitor (master10, iOS 17+; creation gated OFF — crash fix 2026-12-16)
 
     private func monitorGeometry() -> (lat: Double, lon: Double, radius: Double) {
         let regions = persistedRegions()
@@ -795,7 +828,12 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     /// Starts CLMonitor alongside the fences when attendance is
     /// enabled and the app holds authorizedAlways. Safe to call
     /// repeatedly (the helper's start is itself idempotent).
+    /// Crash fix (2026-12-16): while `monitorGateClosed` this
+    /// returns before anything else — it is the ONLY route to the
+    /// helper's start(), so with the gate closed no CLMonitor is
+    /// ever created in this build (Hosei final34 shape).
     private func startMonitorIfAppropriate() {
+        if monitorGateClosed { return }
         guard UserDefaults.standard.bool(forKey: defaultsEnabledKey) else { return }
         guard manager.authorizationStatus == .authorizedAlways else { return }
         guard !monitorActive else { return }
@@ -824,6 +862,17 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
             let stored = UserDefaults.standard.dictionary(forKey: self.defaultsMonitorStateKey)
             let storedState = stored?["state"] as? String ?? "unknown"
             let storedDate = (stored?["date"] as? NSNumber)?.intValue ?? 0
+            // Crash fix (2026-12-16, Hosei final34 shape): while
+            // the gate is closed, answer from the persisted
+            // fallback ONLY — the helper is not even instantiated
+            // and no monitor is created on demand (the same
+            // contract the JS side already handles for iOS < 17:
+            // normally "unknown" / 0, which the reconcile treats
+            // as no data). The fence + SLC evidence path is
+            // unaffected.
+            if self.monitorGateClosed {
+                return call.resolve(["state": storedState, "date": storedDate])
+            }
             if #available(iOS 17.0, *) {
                 self.startMonitorIfAppropriate()
                 guard UserDefaults.standard.bool(forKey: self.defaultsEnabledKey),
@@ -870,6 +919,14 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
 
 // MARK: - CLMonitor helper (iOS 17+)
 
+/// UNREACHABLE while the crash-fix gate is closed
+/// (`clMonitorEnabled = false` / `monitorGateClosed`): both
+/// funnels into this actor — `startMonitorIfAppropriate()` and
+/// `getMonitorState(_:)` — return before the helper is even
+/// instantiated, so no CLMonitor is created in this build. The
+/// code is kept intact so re-enabling is a one-line flip
+/// (Hosei final34 keeps its helper the same way).
+///
 /// Owns every CLMonitor interaction for CampusFencePlugin.
 ///
 /// Isolation shape (proven in the four-university packages, rounds

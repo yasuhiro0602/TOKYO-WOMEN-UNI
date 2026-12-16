@@ -8,6 +8,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
 
         window = UIWindow(windowScene: windowScene)
+        // Startup smoothness: match the theme colour (enji #9B1B30)
+        // so no black window shows through before the WebView's
+        // first paint. RGB 155/27/48 = #9B1B30.
+        window?.backgroundColor = UIColor(red: 0.608, green: 0.106, blue: 0.188, alpha: 1.0)
         window?.rootViewController = CAPBridgeViewController()
         window?.makeKeyAndVisible()
 

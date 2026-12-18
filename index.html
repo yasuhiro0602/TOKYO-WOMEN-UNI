@@ -3916,34 +3916,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
 })();
 </script>
 <style id="drawer-vscroll-fix">.drawer{ overflow-y:auto; touch-action:pan-y; }</style>
-<style id="ical-style">
-.ical-card{ margin:10px 2px 12px; border:1px solid #e7e1ea; border-radius:14px; background:var(--card,#fff); overflow:hidden; }
-.ical-head{ display:flex; align-items:center; gap:8px; width:100%; padding:12px 14px; background:none; border:none; font:inherit; font-size:13.5px; font-weight:700; color:var(--app-ink,#333); cursor:pointer; text-align:left; }
-.ical-chev{ transition:transform .2s; color:#999; margin-left:auto; }
-.ical-head.open .ical-chev{ transform:rotate(90deg); }
-.ical-body{ padding:0 14px 14px; }
-.ical-desc{ font-size:12px; line-height:1.7; color:#666; margin:0 0 8px; }
-.ical-steps{ font-size:12px; line-height:1.7; color:#666; margin:0 0 10px; padding-left:18px; }
-.ical-steps a{ color:var(--claret,#7a1f2b); font-weight:700; }
-#ical-url{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #ddd; border-radius:10px; font-size:12.5px; font-family:inherit; }
-.ical-btns{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
-.ical-btn{ padding:9px 14px; border-radius:999px; border:1px solid #ddd; background:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; color:var(--app-ink,#333); }
-.ical-btn.main{ background:var(--claret,#7a1f2b); border-color:transparent; color:#fff; }
-.ical-btn.danger{ color:#c0392b; }
-.ical-msg{ font-size:12px; line-height:1.6; color:#b3261e; margin:8px 0 0; }
-.ical-msg:empty{ display:none; }
-.tk2-ical-badge{ display:inline-block; font-size:10px; font-weight:700; line-height:1.5; color:#fff; background:#2e7d5b; border-radius:6px; padding:0 6px; margin-left:6px; vertical-align:2px; white-space:nowrap; }
-.ical-getbtn{ display:inline-block; margin:0 0 10px; padding:9px 14px; border:1px solid var(--claret,#7a1f2b); border-radius:999px; color:var(--claret,#7a1f2b); font-size:12.5px; font-weight:700; text-decoration:none; }
-.ical-linked{ display:none; }
-.ical-card.linked .ical-linked{ display:block; }
-.ical-card.linked .ical-unlinked{ display:none; }
-.ical-btns.small{ margin-top:8px; }
-.ical-btns.small .ical-btn{ padding:6px 12px; font-size:12px; }
-.ical-help{ margin-top:10px; }
-.ical-help summary{ font-size:12px; font-weight:700; color:#888; cursor:pointer; padding:2px 0; }
-.ical-help .ical-steps{ margin-top:8px; }
-.ical-note{ font-size:12px; line-height:1.7; color:#666; margin:0; }
-</style>
+
 </head>
   <body>
     <div id="app-splash" aria-hidden="true"><img decoding="sync" fetchpriority="high" src="splash-v4.jpg" alt="" /></div>
@@ -4522,7 +4495,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <div class="rev-gate-t">口コミはログインすると見られます</div>
               <p class="rev-gate-p">他の学生が書いた授業の口コミを見るには、<span style="white-space:nowrap">ログイン</span>が必要です。</p>
               <div class="rev-gate-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ログインは約5秒で終わります</div>
-              <button class="rev-gate-btn" id="rev-gate-btn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Googleでログイン</button><p style="margin-top:10px;text-align:center;font-size:12px;line-height:1.7;color:#8a8a95">本アプリは非公式サービスです。大学およびその関係機関とは関係ありません。</p><p style="margin-top:10px;text-align:center;font-size:12px;line-height:1.7;color:#8a8a95">ログインすると、<a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
+              <button class="rev-gate-btn" id="rev-gate-btn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Googleでログイン</button><p style="margin-top:10px;text-align:center;font-size:12px;line-height:1.7;color:#8a8a95">ログインすると、<a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
             </div>
             <div class="rev-wrap">
               <div class="rev-head"><span>東京女子大学の授業評価・口コミ</span><span class="tk2-count">授業評価数 <b id="rev-total-num">0</b>件</span></div>
@@ -5286,34 +5259,6 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             <div class="tk2-head"><div style="flex:1"></div><span class="tk2-count" id="task-open-count"></span></div>
             <p class="task-today" id="task-today"></p>
             <p class="task-sort-hint" id="task-sort-hint" hidden></p>
-                        <div class="ical-card" id="ical-card">
-              <button type="button" class="ical-head" id="ical-toggle" aria-expanded="false">カレンダー連携（iCal）<span class="ical-chev" aria-hidden="true">›</span></button>
-              <div class="ical-body" id="ical-body" hidden>
-                <div class="ical-unlinked">
-                  <p class="ical-desc">東京女子大学の WebClass / Campus Square には、カレンダー（iCal）URLの発行が公式に案内されていません。そのため課題の自動取込はできません。課題の締切は WebClass と Google Classroom で確認して、「課題を追加」から手入力してください（締切リマインドで前日と当日に知らせます）。連携URLが使えるようになったら、下に貼るだけで取り込めます。</p>
-                  <input type="url" id="ical-url" placeholder="https://（カレンダー連携URLがあれば）" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="カレンダーエクスポートURL" />
-                  <div class="ical-btns">
-                    <button type="button" class="ical-btn main" id="ical-save">保存して取り込む</button>
-                  </div>
-                </div>
-                <div class="ical-linked">
-                  <div class="ical-btns small">
-                    <button type="button" class="ical-btn danger" id="ical-remove" hidden>連携を解除</button>
-                  </div>
-                </div>
-                <p class="ical-msg" id="ical-msg" aria-live="polite"></p>
-                <details class="ical-help">
-                  <summary>やり方・注意を見る</summary>
-                  <ol class="ical-steps">
-                    <li>課題・レポートは WebClass、履修・成績は Campus Square で確認する（公式サイト「在学生・保護者の方」から開けます）</li>
-                    <li>締切はこのアプリの「課題を追加」から手入力する</li>
-                    <li>大学側でカレンダー連携URLが発行されるようになったら、そのURLを上に貼り付ける</li>
-                  </ol>
-                  <p class="ical-note"><a href="https://www.twcu.ac.jp/main/students/index.html" target="_blank" rel="noopener">公式サイト「在学生・保護者の方」（WebClass / Campus Square への入口）</a></p>
-                  <p class="ical-note">IDやパスワードは不要です。URLはこの端末の中だけに保存され、サーバーには送られません。手入力の課題はそのまま残ります。</p>
-                </details>
-              </div>
-            </div>
                         <style id="trem-style">
 .trem-card{ margin:0 2px 10px; border:1px solid #e7e1ea; border-radius:14px; background:var(--card,#fff); padding:7px 12px; }
 .trem-row{ display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; color:var(--app-ink,#333); min-height:34px; }
@@ -5354,7 +5299,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
           <!-- ============ マップ ============ -->
           <div class="screen view" id="view-map">
             <div class="appbar"><button class="abar-btn btn-menu" type="button" aria-label="メニューを開く" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="sem-pill map-pill"><span class="map-pill-title">マップ</span><span class="map-pill-seg" role="group" aria-label="キャンパス切替"><button type="button" id="tabmap-campus-yotsuya" class="on" aria-pressed="true">善福寺</button></span></div></div>
-            <p class="src-note" style="margin:6px 2px">キャンパスマップ（出典：東京女子大学公式キャンパスマップ）。住所：〒167-8585 東京都杉並区善福寺2-6-1</p>
+            <p class="src-note" style="margin:6px 2px">キャンパスマップ（出典：東京女子大学公式キャンパスマップ）</p>
             <div class="tabmap-room-box">
               <label class="tabmap-room-label" for="tabmap-room-q">設備名で探す<small>1文字入力で候補が出ます</small></label>
               <div class="tabmap-room-row">
@@ -5372,32 +5317,32 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <div class="map-frame" id="tabmap-frame-y">
                 <div class="map-stage" id="tabmap-stage">
                   <img src="campus-map.jpg" alt="東京女子大学 善福寺キャンパス 公式キャンパスマップのイラスト。マーカーをタップすると建物名が表示されます">
-                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%">A</div>
-                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%">B</div>
-                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%">C</div>
-                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%">D</div>
-                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%">E</div>
-                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%">F</div>
-                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%">G</div>
-                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%">H</div>
-                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%">I</div>
-                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%">J</div>
-                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%">K</div>
-                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%">L</div>
-                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%">M</div>
-                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%">N</div>
-                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%">O</div>
-                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%">P</div>
-                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%">Q</div>
-                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%">R</div>
-                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%">S</div>
-                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%">T</div>
-                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%">U</div>
-                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%">V</div>
-                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%">W</div>
-                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%">X</div>
-                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%">Y</div>
-                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%">Z</div>
+                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%"></div>
+                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%"></div>
+                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%"></div>
+                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%"></div>
+                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%"></div>
+                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%"></div>
+                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%"></div>
+                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%"></div>
+                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%"></div>
+                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%"></div>
+                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%"></div>
+                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%"></div>
+                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%"></div>
+                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%"></div>
+                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%"></div>
+                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%"></div>
+                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%"></div>
+                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%"></div>
+                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%"></div>
+                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%"></div>
+                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%"></div>
+                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%"></div>
+                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%"></div>
+                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%"></div>
+                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%"></div>
+                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%"></div>
                 </div>
                 <button type="button" class="map-zoom-btn" id="tabmap-zoom-open">⤢ 拡大表示</button>
               </div>
@@ -5923,32 +5868,32 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <div class="map-frame">
                 <div class="map-stage" id="map-stage">
                   <img src="campus-map.jpg" alt="東京女子大学 善福寺キャンパス 公式キャンパスマップのイラスト">
-                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%">A</div>
-                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%">B</div>
-                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%">C</div>
-                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%">D</div>
-                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%">E</div>
-                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%">F</div>
-                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%">G</div>
-                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%">H</div>
-                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%">I</div>
-                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%">J</div>
-                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%">K</div>
-                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%">L</div>
-                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%">M</div>
-                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%">N</div>
-                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%">O</div>
-                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%">P</div>
-                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%">Q</div>
-                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%">R</div>
-                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%">S</div>
-                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%">T</div>
-                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%">U</div>
-                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%">V</div>
-                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%">W</div>
-                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%">X</div>
-                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%">Y</div>
-                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%">Z</div>
+                  <div class="map-hl" data-bldg="A" style="left:67.5%;top:46.3%"></div>
+                  <div class="map-hl" data-bldg="B" style="left:62.6%;top:58.3%"></div>
+                  <div class="map-hl" data-bldg="C" style="left:63.7%;top:78.0%"></div>
+                  <div class="map-hl" data-bldg="D" style="left:59.0%;top:81.8%"></div>
+                  <div class="map-hl" data-bldg="E" style="left:54.6%;top:73.1%"></div>
+                  <div class="map-hl" data-bldg="F" style="left:47.1%;top:62.7%"></div>
+                  <div class="map-hl" data-bldg="G" style="left:43.9%;top:54.6%"></div>
+                  <div class="map-hl" data-bldg="H" style="left:45.3%;top:42.9%"></div>
+                  <div class="map-hl" data-bldg="I" style="left:37.9%;top:37.3%"></div>
+                  <div class="map-hl" data-bldg="J" style="left:28.0%;top:40.4%"></div>
+                  <div class="map-hl" data-bldg="K" style="left:32.1%;top:31.1%"></div>
+                  <div class="map-hl" data-bldg="L" style="left:8.8%;top:29.0%"></div>
+                  <div class="map-hl" data-bldg="M" style="left:11.2%;top:23.9%"></div>
+                  <div class="map-hl" data-bldg="N" style="left:22.6%;top:19.7%"></div>
+                  <div class="map-hl" data-bldg="O" style="left:34.5%;top:18.9%"></div>
+                  <div class="map-hl" data-bldg="P" style="left:35.2%;top:10.1%"></div>
+                  <div class="map-hl" data-bldg="Q" style="left:54.3%;top:14.5%"></div>
+                  <div class="map-hl" data-bldg="R" style="left:46.5%;top:21.7%"></div>
+                  <div class="map-hl" data-bldg="S" style="left:53.7%;top:27.3%"></div>
+                  <div class="map-hl" data-bldg="T" style="left:59.1%;top:27.9%"></div>
+                  <div class="map-hl" data-bldg="U" style="left:68.7%;top:22.0%"></div>
+                  <div class="map-hl" data-bldg="V" style="left:75.9%;top:26.6%"></div>
+                  <div class="map-hl" data-bldg="W" style="left:78.7%;top:36.4%"></div>
+                  <div class="map-hl" data-bldg="X" style="left:81.4%;top:43.8%"></div>
+                  <div class="map-hl" data-bldg="Y" style="left:82.1%;top:54.3%"></div>
+                  <div class="map-hl" data-bldg="Z" style="left:86.3%;top:76.4%"></div>
                 </div>
                 <button type="button" class="map-zoom-btn" id="map-zoom-open">⤢ 拡大表示</button>
               </div>
@@ -6443,7 +6388,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
                 <div class="cal-track" id="cal-track">
                   <div class="cal-nav">
                     <button id="cal-prev" aria-label="前の月">‹</button>
-                    <b id="cal-title">2026年 11月</b>
+                    <b id="cal-title"></b>
                     <button id="cal-next" aria-label="次の月">›</button>
                   </div>
                   <div class="cal" id="cal-grid"></div>
@@ -6767,7 +6712,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
                   <button type="button" class="profile-edit-btn" id="btn-google-login"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>Googleでログイン</button>
                   <button type="button" class="fb-apple-btn" id="btn-apple-login"><svg viewBox="0 0 384 512" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>Appleでサインイン</button>
                 </div>
-                <p class="fb-acct-status" id="fb-login-status" role="status"></p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95">本アプリは非公式サービスです。大学およびその関係機関とは関係ありません。</p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95">ログインすると、<a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
+                <p class="fb-acct-status" id="fb-login-status" role="status"></p><p style="margin-top:10px;font-size:12px;line-height:1.7;color:#8a8a95">ログインすると、<a href="terms.html" style="color:#8a8a95;text-decoration:underline">利用規約</a>および<a href="privacy.html" style="color:#8a8a95;text-decoration:underline">プライバシーポリシー</a>に同意したものとみなします</p>
               </div>
               <div id="fb-logged-in" hidden>
                 <div class="fb-acct-row">
@@ -6823,7 +6768,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               <button type="button" class="fb-logout-btn" id="btn-logout">ログアウト</button>
               <button type="button" class="fb-delete-btn" id="btn-acct-delete">アカウントを削除</button>
             </div>
-            <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができる非公式サービスです。大学およびその関係機関とは関係ありません。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
+            <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができます。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
             <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
             
           </div>
@@ -7520,6 +7465,24 @@ window.__loadScriptOnce = function(src){
         }
         return false;
       }
+      /* 連鎖監査 (2026-12-16): fix の三値分類。点の距離だけで in/out
+         を決めると、誤差円が判定円に掛かる fix (屋内の誤差 65〜165m
+         級を含む) が「圏外の積極証拠」になって誤欠席を生む。
+         - "in": 点が判定円の中 (従来どおり)
+         - "out": 誤差を差し引いても判定円の外 (確実に圏外)
+         - "uncertain": 誤差円が判定円に掛かる。在でも外でもない
+           ものとして、証拠ログには入れない (不在の証拠にしない)。 */
+      function geoFixZone(lat, lon, accuracy){
+        var acc = (typeof accuracy === "number" && accuracy > 0) ? accuracy : 0;
+        var d = geoDistanceM(lat, lon, GEO_CAMPUS.lat, GEO_CAMPUS.lon);
+        if (d <= GEO_CAMPUS.radiusM) return "in";
+        for (var i = 0; i < GEO_BLDGS.length; i++){
+          var b = GEO_BLDGS[i];
+          if (geoDistanceM(lat, lon, b.lat, b.lon) <= b.r) return "in";
+        }
+        if (d - acc > GEO_CAMPUS.radiusM) return "out";
+        return "uncertain";
+      }
       var GEO_AUTO_LABEL = { a:"出席（善福寺で自動）", l:"遅刻（善福寺で自動）" };
       function curIdxFor(c){
         /* Meeting モデル: 今週の最初の開催の連番（0始まり）を返す。計画項目の番号ではない */
@@ -7714,6 +7677,10 @@ window.__loadScriptOnce = function(src){
          として日別ログに取り込む。粗い fix は証拠にしない。 */
       function noteLivePresence(onCampus, t){
         if (typeof geoLastAccuracy === "number" && geoLastAccuracy > 250) return;
+        /* 誤差円が判定円に掛かる fix は在でも外でもない (連鎖監査
+           2026-12-16): ライブ fix も証拠ログに入れない */
+        if (geoLastLat !== null && geoLastLon !== null
+            && geoFixZone(geoLastLat, geoLastLon, geoLastAccuracy) === "uncertain") return;
         var ds = dateStrOf(new Date(t));
         geoLogDayEvent(ds, t, onCampus ? "inL" : "outF", null, null);
         judgeGeoClasses(ds);
@@ -7766,7 +7733,7 @@ window.__loadScriptOnce = function(src){
            開いている間のライブ fix が証拠の点として働く。 */
       var geoEntryLedger = {}; /* entryId -> {s:"rec",code,sess} | {s:"none",why} */
       var geoPendingEntries = []; /* ack済み・台帳未確定の入域 {id,ds,time} */
-      var geoDayLog = {};      /* ds -> [[timeMs, kind, id, wake], ...] kind: inE=入域交差 / inS=状態確認 / inL=ライブfix / outX=退域 / outF=圏外fix */
+      var geoDayLog = {};      /* ds -> [[timeMs, kind, id, wake], ...] kind: inE=入域fix / inS=状態確認fix / inL=ライブfix / outX=退域 / outF=圏外fix / inX=交差のみ (fix無し・到着証拠専用) / outS=状態確認・圏外 (欠席証拠専用) */
       var geoExitLedger = {};  /* exitId -> timeMs (処理済みの退域・重複防止) */
       /* master10 (仕様3f): 退域で閉じていない区間の有効終端は
          「最後に圏内と実測できた時刻＋60分」まで (四大学仕様・
@@ -7806,7 +7773,10 @@ window.__loadScriptOnce = function(src){
         for (var i = 0; i < arr.length; i++)
           if (arr[i][0] === t && arr[i][1] === kind && arr[i][2] === id) return;
         arr.push([t, kind, id || null, wake || null]);
-        if (arr.length > 80) arr.splice(0, arr.length - 80);
+        /* 日別上限は 80 -> 300 (連鎖監査 2026-12-16): FIFO で古い
+           順に落ちるため、その日の未確定の判定 (欠席の確定待ち等)
+           が材料を失わないよう十分大きく取る */
+        if (arr.length > 300) arr.splice(0, arr.length - 300);
       }
       function geoDayEvents(ds){
         return (geoDayLog[ds] || []).slice().sort(function(a, b){ return a[0] - b[0]; });
@@ -7819,6 +7789,9 @@ window.__loadScriptOnce = function(src){
         var segStart = null, lastIn = null;
         for (var i = 0; i < arr.length; i++){
           var t = arr[i][0], k = arr[i][1];
+          /* inX / outS は交差・状態の観測記録で、滞在区間を
+             開閉しない (区間は fix の証拠だけで構成する) */
+          if (k === "inX" || k === "outS") continue;
           if (isInKind(k)){
             if (!segStart) segStart = arr[i];
             lastIn = arr[i];
@@ -7847,13 +7820,19 @@ window.__loadScriptOnce = function(src){
         var state = null, firstInAfter = null;
         for (var i = 0; i < arr.length; i++){
           var t = arr[i][0], k = arr[i][1];
-          if (t <= S) state = isInKind(k) ? "in" : "out";
-          else if (firstInAfter === null && isInKind(k)) firstInAfter = k;
+          if (t <= S){
+            if (isInKind(k)) state = "in";
+            else if (k === "outX" || k === "outF" || k === "outS") state = "out";
+            /* inX (交差のみ) は S 時点の在否を確定しないため
+               state を動かさない (出席にも欠席にも倒さない) */
+          }
+          else if (firstInAfter === null && (isInKind(k) || k === "inX")) firstInAfter = k;
         }
         if (state === "out") return true; /* S 以前の最後の証拠が圏外 */
         /* その日の最初の圏内証拠が S より後の入域交差なら、S の時点
-           ではまだ到着していない (交差が到着そのもののため) */
-        if (state === null && firstInAfter === "inE") return true;
+           ではまだ到着していない (交差が到着そのもののため)。
+           fix が取れなかった交差 (inX) も到着そのものなので同じ */
+        if (state === null && (firstInAfter === "inE" || firstInAfter === "inX")) return true;
         return false;
       }
       /* 欠席を確定してよい時点か: 授業終了後のイベントがその日の
@@ -8015,25 +7994,70 @@ window.__loadScriptOnce = function(src){
          掃除の基準は実時計ではなく証拠の到達点 (最新の証拠時刻)
          に合わせる: 過去のイベントを後から処理しても消えない。 */
       function sweepGeoLogs(){
+        /* 連鎖監査 (2026-12-16): 掃除より先に保持中の全日を再判定
+           する (未判定の日の証拠を、判定する前に消さない)。保持窓
+           は遡及判定の仕様に合わせて 8日 -> 14日。未確定の入域
+           (geoPendingEntries) が残る日のログは、確定するまで
+           窓を過ぎても消さない。 */
+        Object.keys(geoDayLog).forEach(function(k){ judgeGeoClasses(k); });
+        settlePendingEntries();
         var maxT = 0;
         Object.keys(geoDayLog).forEach(function(k){
           (geoDayLog[k] || []).forEach(function(e){ if (e[0] > maxT) maxT = e[0]; });
         });
         var horizon = Math.min(Date.now(), maxT || Date.now());
-        var cutoff = horizon - 8 * 24 * 3600 * 1000;
+        var cutoff = horizon - 14 * 24 * 3600 * 1000;
         var dcut = dateStrOf(new Date(cutoff));
-        Object.keys(geoDayLog).forEach(function(k){ if (k < dcut) delete geoDayLog[k]; });
+        var pendingDays = {};
+        for (var pi = 0; pi < geoPendingEntries.length; pi++)
+          pendingDays[geoPendingEntries[pi].ds] = true;
+        Object.keys(geoDayLog).forEach(function(k){
+          if (k >= dcut || pendingDays[k]) return;
+          /* 詳細 (rich) 未ロードで判定がまだ確定できない日は消さ
+             ない: 詳細は非同期に読み込まれ、完了後に再判定される
+             が、その前にログを消すと出席も欠席も付けられなく
+             なる (連鎖監査 2026-12-16 のハーネスで再現) */
+          var cands = geoCandidates(k);
+          if (cands && cands.some(function(it){ return !it.c.__det; })) return;
+          delete geoDayLog[k];
+        });
         Object.keys(geoExitLedger).forEach(function(k){
           if (geoExitLedger[k] < cutoff) delete geoExitLedger[k];
         });
         for (var i = geoPendingEntries.length - 1; i >= 0; i--){
-          if (geoPendingEntries[i].time < cutoff){
+          /* 日ログがまだ残る入域は強制確定しない (証拠が生きて
+             いる間は次回の再判定に委ねる)。ログが既に無い分だけ
+             台帳を閉じる */
+          if (geoPendingEntries[i].time < cutoff && !geoDayLog[geoPendingEntries[i].ds]){
             settleEntry(geoPendingEntries[i].id, { s: "none", why: "no-presence" });
             geoPendingEntries.splice(i, 1);
           }
         }
-        Object.keys(geoDayLog).forEach(function(k){ judgeGeoClasses(k); });
+      }
+      /* 交差イベント1件を処理する (crashfix-combined 監査で追加)。
+         ネイティブは入域交差・状態確認の結果を fix の成否と無関係に
+         永続化する (法政 final34 の形)。fix が失敗・粗すぎた交差でも
+         「いつフェンスを横切ったか」は残るため、開始後の到着を
+         欠席の積極証拠にできる (従来は fix が取れないと入域の
+         痕跡自体が消え、出席も欠席も付けられなかった)。
+         - enter / stateIn → inX: 到着の証拠専用。滞在区間は開かない
+           (出席は従来どおり fix の証拠で付ける)。
+         - stateOut → outS: 欠席側の証拠専用。区間は閉じない。 */
+      function processCrossingEvent(ev){
+        if (!geoEnabled) return false;
+        if (!ev || typeof ev.time !== "number" || !(ev.time > 0)) return false;
+        var kind = ev.kind;
+        if (kind !== "enter" && kind !== "stateIn" && kind !== "stateOut") return false;
+        var regionId = ev.regionId || "campus-center";
+        var id = (typeof ev.id === "string" && ev.id) ? ev.id
+               : regionId + "@" + ev.time + "#" + kind;
+        var ds = dateStrOf(new Date(ev.time));
+        geoLogDayEvent(ds, ev.time, kind === "stateOut" ? "outS" : "inX", id, null);
+        ackEntryEvents([id]); /* JS 側の証拠ログが引き取った */
+        judgeGeoClasses(ds);
         settlePendingEntries();
+        __save();
+        return true;
       }
       /* 退域イベント1件を処理する。証拠ログに out として残すだけ
          でよく、対応する入域がまだ届いていなくてもよい (判定は
@@ -8082,7 +8106,21 @@ window.__loadScriptOnce = function(src){
           settleEntry(id, { s: "none", why: "coarse" });
           return true;
         }
-        var onCampus = geoOnCampusAt(ev.latitude, ev.longitude);
+        var zone = geoFixZone(ev.latitude, ev.longitude, ev.accuracy);
+        if (zone === "uncertain"){
+          /* 誤差円が判定円に掛かる fix は在でも外でもない: 証拠ログ
+             には入れず、不在の証拠にもしない (連鎖監査 2026-12-16)。
+             新しいものだけマップ表示に使う。 */
+          if (fresh){
+            geoLastLat = ev.latitude; geoLastLon = ev.longitude;
+            geoLastAccuracy = ev.accuracy; geoPermDenied = false; geoFixFailed = false;
+            renderMapMe();
+          }
+          settleEntry(id, { s: "none", why: "uncertain" });
+          __save();
+          return true;
+        }
+        var onCampus = zone === "in";
         if (fresh){
           geoOnCampus = onCampus; geoKnown = true; geoLastCheck = ev.time;
           geoLastLat = ev.latitude; geoLastLon = ev.longitude;
@@ -8092,8 +8130,9 @@ window.__loadScriptOnce = function(src){
         }
         var ds = dateStrOf(new Date(ev.time));
         if (!onCampus){
-          /* 圏外の精密 fix は「その時刻はキャンパス外にいた」証拠
-             としてその日のログに残す */
+          /* 確実に圏外の fix (誤差を差し引いても判定円の外) は
+             「その時刻はキャンパス外にいた」証拠としてその日の
+             ログに残す。誤差円が掛かるものは上の uncertain で除外済み */
           geoLogDayEvent(ds, ev.time, "outF", id, null);
           settleEntry(id, { s: "none", why: "out" });
           judgeGeoClasses(ds);
@@ -8141,6 +8180,12 @@ window.__loadScriptOnce = function(src){
       function geoRecheck(){
         if (!geoEnabled) return;
         if (Date.now() - geoLastCheck < 4 * 60 * 1000) return;
+        /* フォアグラウンド復帰時にも未処理の永続イベントを回収する
+           (従来は起動時と登録直後だけだったため、バックグラウンド
+           復帰だけを繰り返す使い方では証拠の取り込みが次回起動まで
+           遅れる段があった) */
+        var __rfp = campusFencePlugin();
+        if (__rfp) drainPendingFenceFixes(__rfp);
         if (requestNativeCurrentFix()) return;
         geoFetchPosition(false);
       }
@@ -8317,11 +8362,15 @@ window.__loadScriptOnce = function(src){
           plugin.getPendingFixes().then(function(res){
             var fixes = (res && res.fixes) || [];
             var exits = (res && res.exits) || [];
+            var crossings = (res && res.crossings) || [];
             var all = fixes.slice();
             for (var i = 0; i < exits.length; i++) all.push(exits[i]);
+            for (var ci = 0; ci < crossings.length; ci++) all.push(crossings[ci]);
             all.sort(function(a, b){ return (a.time || 0) - (b.time || 0); });
             for (var j = 0; j < all.length; j++){
               if (all[j] && all[j].kind === "exit") processExitEvent(all[j]);
+              else if (all[j] && (all[j].kind === "enter" || all[j].kind === "stateIn"
+                       || all[j].kind === "stateOut")) processCrossingEvent(all[j]);
               else handleFenceFix(all[j]);
             }
             sweepGeoLogs();
@@ -15430,7 +15479,7 @@ function __splitGrading(rows){
           return '<div class="task-row tk2-row' + (t.done ? " is-done" : "") + '" data-task-id="' + t.id + '">' +
             '<button type="button" class="task-main tk2-main" data-task-open="' + t.id + '" aria-label="' + esc(t.title) + 'を編集">' +
               '<span class="tk2-texts">' +
-                '<span class="task-name tk2-name">' + esc(t.title) + "</span>" + (t.category === "test" ? '<span class="tk2-test-badge">テスト</span>' : "") + (t.src === "ical" ? '<span class="tk2-ical-badge">連携</span>' : "") + (t.repeat === "weekly" ? '<span class="tk2-rep-badge">毎週</span>' : "") +
+                '<span class="task-name tk2-name">' + esc(t.title) + "</span>" + (t.category === "test" ? '<span class="tk2-test-badge">テスト</span>' : "") + (t.repeat === "weekly" ? '<span class="tk2-rep-badge">毎週</span>' : "") +
                 (t.course ? '<span class="tk2-course">' + esc(t.course) + "</span>" : "") +
                 (t.memo ? '<span class="tk2-memo">' + esc(t.memo) + "</span>" : "") +
                 (t.remindAt ? '<span class="task-bell">' + BELL_SVG + esc(fmtShortDT(t.remindAt)) + (t.remindKind !== "custom" && t.remindLabel ? "（" + esc(t.remindLabel) + "）" : "") + "</span>" : "") +
@@ -15835,268 +15884,6 @@ function __splitGrading(rows){
         document.getElementById("sheet-task").classList.remove("on");
         renderTasks(); refreshSched();
       });
-      /* ===== カレンダー連携（iCal URL 取込）2026-12-09 =====
-         LMS が発行する個人用カレンダーエクスポートURL
-         （.ics フィード）を課題タブに貼ると、締切イベントが課題として
-         自動表示される（他大学の学生アプリで実績のある方式）。
-         ID・パスワード・トークンは一切扱わない。URL は端末内の
-         localStorage（アカウント別キー）にのみ保存し、サーバーへは
-         送らない（通信は貼られた URL への GET のみ）。
-         連携由来の課題は src:"ical" と feedUid を持ち、再取得のたびに
-         UID で突き合わせて丸ごと差し替える（完了状態と id は引き継ぐ）。
-         手入力の課題（src なし）には一切触れない。 */
-      var ICAL_LS_KEY = "mikata-ical-v1";
-      var ICAL_AUTO_MS = 60000; /* 自動更新の最小間隔（round47：課題タブを開くたび自動更新。連打・多重取得防止に前回試行から60秒だけ空ける） */
-      var icalBusy = false;
-      function icalStoreKey(){ return __fsUid ? ICAL_LS_KEY + "::" + __fsUid : ICAL_LS_KEY; }
-      function icalLoadCfg(){
-        try { var s = localStorage.getItem(icalStoreKey()); if (s){ var o = JSON.parse(s); if (o && typeof o.url === "string") return { url: o.url, last: o.last || 0, attempt: o.attempt || 0 }; } } catch (e) {}
-        return { url: "", last: 0, attempt: 0 };
-      }
-      function icalSaveCfg(o){ try { localStorage.setItem(icalStoreKey(), JSON.stringify(o)); } catch (e) {} }
-      function icalHttpPlugin(){
-        try {
-          var cap = window.Capacitor;
-          if (!cap) return null;
-          if (typeof cap.isNativePlatform === "function" && !cap.isNativePlatform()) return null;
-          if (!cap.Plugins || !cap.Plugins.CapacitorHttp) return null;
-          var p = cap.Plugins.CapacitorHttp;
-          if (typeof p.request !== "function") return null;
-          return p;
-        } catch (e) { return null; }
-      }
-      function icalFetchText(url){
-        var plugin = icalHttpPlugin();
-        if (plugin){
-          return plugin.request({ url: url, method: "GET" }).then(function(r){
-            if (!r || typeof r.status !== "number") throw new Error("bad response");
-            if (r.status < 200 || r.status >= 300) throw new Error("HTTP " + r.status);
-            if (typeof r.data === "string") return r.data;
-            return r.data == null ? "" : String(r.data);
-          });
-        }
-        return fetch(url, { credentials: "omit" }).then(function(r){
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        });
-      }
-      function icalUnescapeText(s){
-        return String(s == null ? "" : s).replace(/\\n/gi, " ").replace(/\\,/g, ",").replace(/\\;/g, ";").replace(/\\\\/g, "\\");
-      }
-      /* iCalendar の日時を ms に変換。Z は UTC、TZID 指定や浮動時刻は
-         端末のローカル時刻として解釈する（LMS の書き出しは通常 UTC）。
-         日付のみの場合はその日の 23:59 を締切として扱う。 */
-      function icalParseDT(v){
-        if (!v) return null;
-        v = String(v).trim();
-        var m = v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z)?$/);
-        if (m){
-          if (m[7]) return Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
-          return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime();
-        }
-        m = v.match(/^(\d{4})(\d{2})(\d{2})$/);
-        if (m) return new Date(+m[1], +m[2] - 1, +m[3], 23, 59).getTime();
-        var d = Date.parse(v);
-        return isNaN(d) ? null : d;
-      }
-      function icalParseRRule(s){
-        var o = {};
-        String(s || "").split(";").forEach(function(kv){
-          var p = kv.split("="); if (p.length === 2) o[p[0].toUpperCase()] = p[1];
-        });
-        return o;
-      }
-      /* RRULE を [fromMs, toMs] の範囲で展開する（DAILY/WEEKLY/MONTHLY/
-         YEARLY、INTERVAL・COUNT・UNTIL に対応。BYDAY 等は未対応で、
-         その場合は開始曜日のまま繰り返す）。 */
-      function icalExpand(ev, fromMs, toMs){
-        var occ = [];
-        var rr = ev.rrule;
-        if (!rr || !rr.FREQ){ if (ev.start >= fromMs && ev.start <= toMs) occ.push(ev.start); return occ; }
-        var freq = String(rr.FREQ).toUpperCase();
-        if (["DAILY", "WEEKLY", "MONTHLY", "YEARLY"].indexOf(freq) < 0){ if (ev.start >= fromMs && ev.start <= toMs) occ.push(ev.start); return occ; }
-        var interval = Math.max(1, parseInt(rr.INTERVAL || "1", 10) || 1);
-        var count = rr.COUNT ? (parseInt(rr.COUNT, 10) || 0) : 0;
-        var until = rr.UNTIL ? icalParseDT(rr.UNTIL) : null;
-        var d0 = new Date(ev.start);
-        for (var step = 0; step < 400; step++){
-          if (count && step >= count) break;
-          var d = new Date(d0.getTime());
-          if (step > 0){
-            if (freq === "DAILY") d.setDate(d.getDate() + interval * step);
-            else if (freq === "WEEKLY") d.setDate(d.getDate() + 7 * interval * step);
-            else if (freq === "MONTHLY") d.setMonth(d.getMonth() + interval * step);
-            else d.setFullYear(d.getFullYear() + interval * step);
-          }
-          var ms = d.getTime();
-          if (until !== null && ms > until) break;
-          if (ms > toMs) break;
-          if (ms >= fromMs) occ.push(ms);
-          if (occ.length >= 120) break;
-        }
-        return occ;
-      }
-      function icalParse(text){
-        var raw = String(text || "").replace(/\r\n[ \t]/g, "").replace(/\n[ \t]/g, "").replace(/\r/g, "\n");
-        var lines = raw.split("\n");
-        var events = [], cur = null;
-        function flush(){
-          if (!cur) return;
-          var start = icalParseDT(cur.dtstart);
-          if (start !== null && cur.uid){
-            events.push({ uid: cur.uid, title: icalUnescapeText(cur.summary || "").trim() || "（無題の課題）", start: start, rrule: cur.rrule ? icalParseRRule(cur.rrule) : null, text: [cur.summary || "", cur.desc || "", cur.cats || ""].join("\n") });
-          }
-          cur = null;
-        }
-        lines.forEach(function(line){
-          if (line === "BEGIN:VEVENT"){ cur = { uid: "", summary: "", desc: "", cats: "", dtstart: "", rrule: "" }; return; }
-          if (line === "END:VEVENT"){ flush(); return; }
-          if (!cur) return;
-          var ci = line.indexOf(":");
-          if (ci < 0) return;
-          var name = line.slice(0, ci).split(";")[0].toUpperCase();
-          var val = line.slice(ci + 1);
-          if (name === "UID") cur.uid = val.trim();
-          else if (name === "SUMMARY") cur.summary = val;
-          else if (name === "DESCRIPTION") cur.desc = val;
-          else if (name === "CATEGORIES") cur.cats = val;
-          else if (name === "DTSTART") cur.dtstart = val;
-          else if (name === "RRULE") cur.rrule = val;
-        });
-        flush();
-        return events;
-      }
-      /* SUMMARY / DESCRIPTION / CATEGORIES の中に時間割の科目名が
-         含まれていれば、その授業に紐付ける（最長一致を優先）。 */
-      function icalMatchCourse(text){
-        var best = null;
-        try {
-          IN_TT.forEach(function(code){
-            var c = byCode(code);
-            if (!c) return;
-            var title = dispTitle(c);
-            if (title && text.indexOf(title) >= 0 && (!best || title.length > best.name.length)) best = { name: title, code: code };
-          });
-        } catch (e) {}
-        return best;
-      }
-      function icalApplyEvents(events){
-        var now = Date.now();
-        var fromMs = now - 45 * 86400000, toMs = now + 240 * 86400000;
-        var prev = {};
-        tasks.forEach(function(t){ if (t.src === "ical" && t.feedUid) prev[t.feedUid] = t; });
-        var seen = {}, fresh = [];
-        events.forEach(function(ev){
-          icalExpand(ev, fromMs, toMs).forEach(function(ms){
-            var key = ev.rrule ? ev.uid + "@" + ms : ev.uid;
-            if (seen[key]) return;
-            seen[key] = 1;
-            var old = prev[key];
-            var m = icalMatchCourse(ev.text);
-            var title = ev.title;
-            if (m && title.indexOf(m.name) === 0){
-              var stripped = title.slice(m.name.length).replace(/^[\s:：・\-ー―]+/, "");
-              if (stripped) title = stripped;
-            }
-            fresh.push({ id: old ? old.id : taskSeq++, title: title, course: m ? m.name : "", courseCode: m ? m.code : "", category: "task", due: ms, done: old ? !!old.done : false, todayPick: old ? !!old.todayPick : false, memo: "", color: "normal", remindKind: "none", remindAt: null, remindLabel: "", src: "ical", feedUid: key });
-          });
-        });
-        tasks = tasks.filter(function(t){ return t.src !== "ical"; }).concat(fresh);
-        return fresh.length;
-      }
-      function icalSetMsg(msg){ var el = document.getElementById("ical-msg"); if (el) el.textContent = msg || ""; }
-      function icalSyncUi(){
-        var cfg = icalLoadCfg();
-        var inp = document.getElementById("ical-url");
-        if (inp && document.activeElement !== inp) inp.value = cfg.url || "";
-        var rm = document.getElementById("ical-remove"); if (rm) rm.hidden = !cfg.url;
-        var card = document.getElementById("ical-card");
-        if (card) {
-          card.classList.toggle("linked", !!cfg.url);
-          /* 連携済みで課題が取り込めたらカードは課題タブの一番下へ
-             （round47 本人指示：実際の課題を先に見せる）。未連携・
-             取り込み0件（エラー確認が要る状態）は従来どおり上部。
-             DOM 移動のみでリスナーは保持される。 */
-          var imported = false;
-          try { imported = tasks.some(function(t){ return t.src === "ical"; }); } catch (e) {}
-          var view = document.getElementById("view-task");
-          var trem = document.getElementById("trem-card");
-          if (view && cfg.url && imported) {
-            if (card.parentNode !== view || card !== view.lastElementChild) view.appendChild(card);
-          } else if (view && trem && card.parentNode === view && trem.parentNode === view) {
-            if (card.nextElementSibling !== document.getElementById("trem-style") && card.nextElementSibling !== trem) {
-              view.insertBefore(card, document.getElementById("trem-style") || trem);
-            }
-          }
-        }
-      }
-      function icalRefresh(manual){
-        var cfg = icalLoadCfg();
-        if (!cfg.url){ if (manual) icalSetMsg("先にカレンダーのURLを貼り付けてください。"); return; }
-        if (icalBusy) return;
-        icalBusy = true;
-        cfg.attempt = Date.now();
-        icalSaveCfg(cfg);
-        icalFetchText(cfg.url).then(function(text){
-          if (!/BEGIN:VCALENDAR/.test(text)) throw new Error("not-ical");
-          var n = icalApplyEvents(icalParse(text));
-          cfg.last = Date.now();
-          icalSaveCfg(cfg);
-          if (typeof __save === "function") __save();
-          renderTasks(); refreshSched(); syncTaskNotifs();
-          if (manual && !n) icalSetMsg("締切イベントは見つかりませんでした。エクスポートの期間やURLを確認してください。");
-          else if (manual) icalSetMsg("");
-        }).catch(function(){
-          if (manual) icalSetMsg("取得できませんでした。URLが正しいか、通信環境を確認してください。Web版ではブラウザの制限で取得できないことがあります。その場合はアプリ版でお試しください。");
-        }).then(function(){ icalBusy = false; icalSyncUi(); });
-      }
-      /* 自動更新：起動時と課題タブ表示時に呼ばれる（round47：手動更新
-         ボタンは廃止し、課題タブを開くたび自動で取り込む）。前回の試行
-         （成功・失敗とも）から ICAL_AUTO_MS（60秒）以上経っていなければ
-         何もしない。自動更新はメッセージを一切出さない（失敗しても
-         静かに諦める。連携直後の保存時だけ結果・エラーを表示する）。 */
-      function icalAutoRefresh(){
-        var cfg = icalLoadCfg();
-        if (!cfg.url || icalBusy) return;
-        var lastTry = Math.max(cfg.last || 0, cfg.attempt || 0);
-        if (Date.now() - lastTry <= ICAL_AUTO_MS) return;
-        icalRefresh(false);
-      }
-      function icalOnTaskViewOpen(){
-        icalSyncUi();
-        icalAutoRefresh();
-      }
-      (function(){
-        var toggle = document.getElementById("ical-toggle");
-        var body = document.getElementById("ical-body");
-        if (toggle && body) toggle.addEventListener("click", function(){
-          body.hidden = !body.hidden;
-          toggle.classList.toggle("open", !body.hidden);
-          toggle.setAttribute("aria-expanded", body.hidden ? "false" : "true");
-          if (!body.hidden) icalSyncUi();
-        });
-        var save = document.getElementById("ical-save");
-        if (save) save.addEventListener("click", function(){
-          var inp = document.getElementById("ical-url");
-          var url = inp ? inp.value.trim() : "";
-          if (!url){ icalSetMsg("URLを入力してください。"); return; }
-          if (!/^https?:\/\/.+/i.test(url) || url.indexOf(" ") >= 0){ icalSetMsg("URLの形式が正しくありません。カレンダー（iCal）のエクスポートで取得したURLを、そのまま貼り付けてください。"); return; }
-          var cfg = icalLoadCfg(); cfg.url = url; cfg.last = 0; icalSaveCfg(cfg);
-          icalSyncUi();
-          icalRefresh(true);
-        });
-        var rm = document.getElementById("ical-remove");
-        if (rm) rm.addEventListener("click", function(){
-          icalSaveCfg({ url: "", last: 0 });
-          tasks = tasks.filter(function(t){ return t.src !== "ical"; });
-          if (typeof __save === "function") __save();
-          renderTasks(); refreshSched(); syncTaskNotifs();
-          icalSetMsg("");
-          icalSyncUi();
-        });
-        /* 起動時：保存済みURLがあり、前回取得から時間が経っていれば静かに更新する */
-        setTimeout(function(){ icalAutoRefresh(); }, 5000);
-      })();
 
       /* 長押しメニュー（課題B2）のボタン処理 */
       document.getElementById("taskmenu-edit").addEventListener("click", function(){
@@ -16257,7 +16044,7 @@ function __splitGrading(rows){
         if (id === "view-syl"){ try { __ensureLight().catch(function(){}); } catch(e){} try { renderSyl(); } catch(e){} }
         if (id === "view-reg"){ try { if (window.__ensureRegplan) window.__ensureRegplan().catch(function(){}); } catch(e){} }
         if (id === "view-review"){ try { __ensureLight().catch(function(){}); } catch(e){} }
-        if (id === "view-task"){ try { __ensureLight().catch(function(){}); } catch(e){} try { icalOnTaskViewOpen(); } catch(e){} try { taskRemindSyncUi(); } catch(e){} }
+        if (id === "view-task"){ try { __ensureLight().catch(function(){}); } catch(e){} try { taskRemindSyncUi(); } catch(e){} }
         layoutTabPill();
       }
       document.querySelectorAll(".tabbar button").forEach(function(b){
@@ -19803,6 +19590,42 @@ function __splitGrading(rows){
               var mg = mergeAttRecs((cur && cur.attModel === 2) ? (cur.attRec || {}) : {}, (d.attModel === 2) ? (d.attRec || {}) : {},
                                      (cur && cur.attModel === 2) ? (cur.attDel || {}) : {}, (d.attModel === 2) ? (d.attDel || {}) : {});
               d.attRec = mg.rec; d.attDel = mg.del; d.attModel = 2;
+            }
+          } catch (e) {}
+          /* 位置の証拠 (geoDayLog / 未確定入域 / 証拠台帳) も
+             スナップショット全体の最終書き込み勝ちにしない
+             (連鎖監査 2026-12-16): 証拠は端末ごとに発生し、
+             未確定入域の元 fix はネイティブ側で ack 済みのため、
+             クラウド側の古い geo で丸ごと置き換えると未判定の
+             証拠が復元不能に消える。出欠レコード (attRec) と
+             同じく、こちらも和集合でマージする。 */
+          try {
+            if (cur && cur.geo && d.geo){
+              var cg = cur.geo, dg = d.geo;
+              if (cg.dayLog && dg.dayLog){
+                Object.keys(cg.dayLog).forEach(function(ds){
+                  var a = dg.dayLog[ds] || (dg.dayLog[ds] = []);
+                  var seen = {};
+                  a.forEach(function(e){ seen[e[0] + "|" + e[1] + "|" + e[2]] = 1; });
+                  (cg.dayLog[ds] || []).forEach(function(e){
+                    var k = e[0] + "|" + e[1] + "|" + e[2];
+                    if (!seen[k]){ a.push(e); seen[k] = 1; }
+                  });
+                  a.sort(function(x, y){ return x[0] - y[0]; });
+                });
+              } else if (cg.dayLog && !dg.dayLog){ dg.dayLog = cg.dayLog; }
+              if (Array.isArray(cg.pending) && Array.isArray(dg.pending)){
+                var pSeen = {};
+                dg.pending.forEach(function(p){ pSeen[p.id] = 1; });
+                cg.pending.forEach(function(p){ if (!pSeen[p.id]) dg.pending.push(p); });
+              }
+              if (cg.entries && dg.entries){
+                Object.keys(cg.entries).forEach(function(id){ if (!dg.entries[id]) dg.entries[id] = cg.entries[id]; });
+              }
+              if (cg.exitLog && dg.exitLog){
+                Object.keys(cg.exitLog).forEach(function(id){ if (!dg.exitLog[id]) dg.exitLog[id] = cg.exitLog[id]; });
+              }
+              if (dg.dayLog || dg.pending) dg.v = 4;
             }
           } catch (e) {}
           if (cur) Object.keys(__syncStrip).forEach(function(k){ if (d[k] === undefined && cur[k] !== undefined) d[k] = cur[k]; });

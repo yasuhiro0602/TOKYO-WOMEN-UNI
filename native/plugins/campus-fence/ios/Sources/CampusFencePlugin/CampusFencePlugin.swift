@@ -16,7 +16,7 @@ import UIKit
 ///   side runs the precise judgement (`geoOnCampusAt`) and the attendance
 ///   gate, so the generous fence radius never decides attendance by itself.
 /// - Entry events (master5, 2026-12-14 — GEO-AUDIT S1/S2/S3): a fence fix
-///   is also persisted ON THIS DEVICE ONLY (UserDefaults, capped at 50)
+///   is also persisted ON THIS DEVICE ONLY (UserDefaults, capped at 200)
 ///   as an "entry event" carrying the fix's own timestamp. The JS side
 ///   drains them via `getPendingFixes()` on every launch / sync and
 ///   judges attendance RETROACTIVELY by the fix time (which class met
@@ -72,7 +72,7 @@ import UIKit
 /// STAY — the interval from entry to exit — against each class window.
 /// For that, region EXIT crossings are persisted exactly like entries:
 /// `didExitRegion` stores an exit event (region id + the time iOS
-/// delivered the crossing, capped at 50, on-device only) in
+/// delivered the crossing, capped at 200, on-device only) in
 /// `campusFence.exits.v1`, notifies a live WebView via `fenceExit`,
 /// and unprocessed exits are returned by `getPendingFixes` (under
 /// `exits`) and removed by the same `ackEntryEvents` call once the JS
@@ -139,6 +139,18 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     /// as the entries: they survive process death until the JS side
     /// takes ownership of them (stay store) and acks them.
     private let defaultsExitsKey = "campusFence.exits.v1"
+    /// Persisted fence CROSSING events (crashfix-combined audit,
+    /// 2026-12-16). Hosei final34 shape: the crossing itself —
+    /// enter / state-inside / state-outside, with its own timestamp —
+    /// is durable evidence in its own right, independent of whether
+    /// the one-shot fix that follows succeeds, comes back coarse, or
+    /// never arrives. Before this store existed, an entry whose fix
+    /// failed or was coarse left NO evidence at all: the JS side
+    /// could neither prove presence nor prove a post-start arrival
+    /// (the absence-evidence chain was broken at the recording step).
+    /// Same durability contract as entries/exits: survives process
+    /// death until the JS side takes ownership and acks the id.
+    private let defaultsCrossingsKey = "campusFence.crossings.v1"
 
     private let manager = CLLocationManager()
     private var managerReady = false
@@ -285,6 +297,9 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
             // Unprocessed exit events are dropped with them (master8):
             // an exit without its entries must never close a future stay.
             UserDefaults.standard.removeObject(forKey: self.defaultsExitsKey)
+            // Unprocessed crossing events are dropped with them too:
+            // they are evidence for the fences being removed.
+            UserDefaults.standard.removeObject(forKey: self.defaultsCrossingsKey)
             call.resolve(["status": Self.authString(self.manager.authorizationStatus)])
         }
     }
@@ -298,9 +313,10 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     /// `exits`, with the same non-destructive contract.
     @objc func getPendingFixes(_ call: CAPPluginCall) {
         DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return call.resolve(["fixes": [], "exits": []]) }
+            guard let self = self else { return call.resolve(["fixes": [], "exits": [], "crossings": []]) }
             call.resolve(["fixes": self.persistedEntryEvents(),
-                          "exits": self.persistedExitEvents()])
+                          "exits": self.persistedExitEvents(),
+                          "crossings": self.persistedCrossingEvents()])
         }
     }
 
@@ -321,9 +337,14 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
                     !ids.contains($0["id"] as? String ?? "")
                 }
                 UserDefaults.standard.set(keptExits, forKey: self.defaultsExitsKey)
+                let keptCrossings = self.persistedCrossingEvents().filter {
+                    !ids.contains($0["id"] as? String ?? "")
+                }
+                UserDefaults.standard.set(keptCrossings, forKey: self.defaultsCrossingsKey)
             }
             call.resolve(["remaining": self.persistedEntryEvents().count
-                                       + self.persistedExitEvents().count])
+                                       + self.persistedExitEvents().count
+                                       + self.persistedCrossingEvents().count])
         }
     }
 
@@ -339,8 +360,12 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
         var entries = persistedEntryEvents()
         if entries.contains(where: { ($0["id"] as? String) == id }) { return }
         entries.append(fix)
-        if entries.count > 50 {
-            entries.removeFirst(entries.count - 50)
+        // Cap raised 50 -> 200 (chain audit 2026-12-16): eviction is
+        // FIFO and does not know whether the JS side has judged an
+        // event yet, so the cap must leave weeks of un-drained backlog
+        // intact — unjudged evidence must never be discarded here.
+        if entries.count > 200 {
+            entries.removeFirst(entries.count - 200)
         }
         UserDefaults.standard.set(entries, forKey: defaultsEntriesKey)
     }
@@ -357,10 +382,48 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
         var exits = persistedExitEvents()
         if exits.contains(where: { ($0["id"] as? String) == id }) { return }
         exits.append(event)
-        if exits.count > 50 {
-            exits.removeFirst(exits.count - 50)
+        // Cap raised 50 -> 200 (chain audit 2026-12-16): same reason
+        // as the entry store — FIFO eviction must not drop unjudged
+        // evidence while the app stays closed for a long stretch.
+        if exits.count > 200 {
+            exits.removeFirst(exits.count - 200)
         }
         UserDefaults.standard.set(exits, forKey: defaultsExitsKey)
+    }
+
+    // MARK: - Crossing event persistence (crashfix-combined audit, on-device only)
+
+    private func persistedCrossingEvents() -> [PluginCallResultData] {
+        return UserDefaults.standard.array(forKey: defaultsCrossingsKey) as? [PluginCallResultData] ?? []
+    }
+
+    /// Persists a fence crossing (or region-state answer) with its
+    /// own timestamp, BEFORE any fix is attempted. Kinds: "enter"
+    /// (didEnterRegion), "stateIn" / "stateOut" (didDetermineState).
+    /// The crossing carries no coordinates on purpose: the fence is
+    /// the campus geofence, so the crossing itself is the evidence —
+    /// the JS side uses it for arrival/absence determination, never
+    /// as a presence fix (that remains the one-shot fix's job).
+    private func persistCrossingEvent(kind: String, regionId: String, timeMs: Int) {
+        let event: PluginCallResultData = [
+            "id": "\(regionId)@\(timeMs)#\(kind)",
+            "kind": kind,
+            "regionId": regionId,
+            "time": NSNumber(value: timeMs)
+        ]
+        let id = event["id"] as? String ?? ""
+        guard !id.isEmpty else { return }
+        var crossings = persistedCrossingEvents()
+        if crossings.contains(where: { ($0["id"] as? String) == id }) { return }
+        crossings.append(event)
+        // Cap raised 100 -> 500 (chain audit 2026-12-16): crossings
+        // are also produced by every region-state answer (each launch
+        // / restore / SLC wake), so this store churns fastest; the
+        // higher cap keeps unjudged crossings from being evicted.
+        if crossings.count > 500 {
+            crossings.removeFirst(crossings.count - 500)
+        }
+        UserDefaults.standard.set(crossings, forKey: defaultsCrossingsKey)
     }
 
     @objc func getAuthorizationStatus(_ call: CAPPluginCall) {
@@ -663,7 +726,13 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     // MARK: - CLLocationManagerDelegate
 
     public func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-        // A genuine crossing: timestamped entry evidence.
+        // A genuine crossing: timestamped entry evidence. The
+        // crossing is persisted FIRST (Hosei final34 shape), so it
+        // survives even if the one-shot fix below fails or comes
+        // back too coarse to use — the JS side needs the crossing
+        // time itself to prove a post-start arrival.
+        persistCrossingEvent(kind: "enter", regionId: region.identifier,
+                             timeMs: Int(Date().timeIntervalSince1970 * 1000))
         handleEntry(regionId: region.identifier)
     }
 
@@ -693,12 +762,23 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
 
     public func locationManager(_ manager: CLLocationManager, didDetermineState state: CLRegionState, for region: CLRegion) {
         if state == .inside {
+            // The state answer itself is persisted as crossing
+            // evidence first: if the one-shot fix then fails, the
+            // "inside at this time" observation is not lost.
+            persistCrossingEvent(kind: "stateIn", regionId: region.identifier,
+                                 timeMs: Int(Date().timeIntervalSince1970 * 1000))
             // Presence confirmation only — the entry time is unknown,
             // so the fix is tagged viaState and the JS side applies
             // the in-session-only rule (master7, GEO-AUDIT §10).
             let wake = pendingStateWake
             pendingStateWake = nil
             handleEntry(regionId: region.identifier, viaState: true, wake: wake)
+        } else if state == .outside {
+            // An outside answer is positive "not there" evidence for
+            // the JS absence determination; persist it the same way
+            // (it never closes a stay on the JS side — outS kind).
+            persistCrossingEvent(kind: "stateOut", regionId: region.identifier,
+                                 timeMs: Int(Date().timeIntervalSince1970 * 1000))
         }
     }
 

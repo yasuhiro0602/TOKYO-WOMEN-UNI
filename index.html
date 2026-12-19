@@ -990,7 +990,7 @@
       .cell .cn.f-m{ font-size:10px; }
       .cell .cn.f-s{ font-size:9px; line-height:1.28; letter-spacing:-.02em; }
       .cell .cn .cn-seg{ display:block; }
-      .cell .room{ font-size:9.3px; padding:1.5px 5px; max-width:100%; overflow:hidden; text-overflow:clip; }
+      .cell .room{ font-size:9.3px; padding:1.5px 5px; max-width:calc(100% - 10px); overflow:hidden; text-overflow:ellipsis; }
       /* empty slots stay quiet blanks, but are tappable buttons (no "+" glyph anywhere) */
       button.cell.empty{ background:transparent; border:0; box-shadow:none; cursor:pointer; width:100%;
         font-family:inherit; -webkit-tap-highlight-color:rgba(155,27,48,.12); border-radius:16px; }
@@ -3406,13 +3406,13 @@ html[data-appearance="dark"] .task-expired-toggle{ color:#f2a3ae; }
 </style>
 
 <style id="twcu-map-markers">
-      /* TWCU: 地図上のマーカーは画像に印刷された文字(A〜Z)と重ねる円形ボタン。 */
-      #tabmap-stage .map-hl, #map-stage .map-hl{ width:22px; height:22px; border-radius:50%; background:var(--claret); color:#fff; font-size:11px; font-weight:800; line-height:22px; text-align:center; transform:translate(-50%,-50%); opacity:1; cursor:pointer; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
+      /* TWCU: マーカー（.map-hl）は選択時のハイライト専用。通常時は透明にし、常時表示の赤丸は2026-12-19の指示で廃止。 */
+      #tabmap-stage .map-hl, #map-stage .map-hl{ width:22px; height:22px; border-radius:50%; background:var(--claret); color:#fff; font-size:11px; font-weight:800; line-height:22px; text-align:center; transform:translate(-50%,-50%); opacity:0; cursor:pointer; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); padding:0; }
       /* 他大学版と同じ：タップしたマーカーは hlPulse／hlRing で脈動する
          （animation:none の上書きは2026-12-13に除去）。::after の丸みだけ
          丸マーカーに合わせて残す。 */
       #tabmap-stage .map-hl.hit::after, #map-stage .map-hl.hit::after{ border-radius:50%; }
-      #tabmap-stage .map-hl.hit, #map-stage .map-hl.hit{ background:#2563eb; }
+      #tabmap-stage .map-hl.hit, #map-stage .map-hl.hit{ background:#2563eb; opacity:1; }
       #tabmap-stage .map-hl.today, #map-stage .map-hl.today{ background:rgba(37,99,235,.85); }
     </style>
 <style id="set-links-style">
@@ -9315,10 +9315,18 @@ window.__loadScriptOnce = function(src){
         if (CELL_NOCUT[c.title]) return esc(cellNameTrim(c.title));
         return esc(cellNameTrim(shortCellName(c.title || '')));
       }
+      /* セルの教室ピルには教室表記をそのまま渡し、1行に収まらない分は
+         CSS（.cell .room の white-space:nowrap + text-overflow:ellipsis）で
+         「…」省略する。複数教室の併記も同じ扱い。詳細画面のフル表記は
+         別経路（.chip-room 等）で従来どおり。 */
       function cellRoom(r){
         r = String(r || "");
         if (/^（[^）]*記載なし）$/.test(r)) return "";
-        return r.split(" ")[0];
+        return r.trim();
+      }
+      /* セル以外（今日シート等）の表示は従来どおり先頭トークンのみ。 */
+      function cellRoomShort(r){
+        return cellRoom(r).split(" ")[0];
       }
       function titleHtml(c){
         if (c.customTitle) return esc(c.customTitle);
@@ -9452,7 +9460,7 @@ window.__loadScriptOnce = function(src){
           }
           var chg = effChange(c.code, ds);
           var isCancel = !!(chg && chg.type === "cancel");
-          var room = cellRoom((chg && chg.type === "room") ? chg.newRoom : c.room);
+          var room = cellRoomShort((chg && chg.type === "room") ? chg.newRoom : c.room);
           var cls = (isNow ? "today-now" : "") + (isCancel ? " today-cancel" : "");
           html += '<tr' + (cls ? ' class="' + cls.trim() + '"' : "") + '>'
             + '<td class="today-per">' + p.n + '限' + (isNow ? '<span class="today-nowtag">いま</span>' : "") + '</td>'
@@ -9466,7 +9474,7 @@ window.__loadScriptOnce = function(src){
         var ods = [];
         COURSES.forEach(function(x){ if (isPlaced(x) && x.term === TT_TERM && x.period === 7 && x.day === di) ods.push(x); });
         ods.forEach(function(c){
-          var rm = cellRoom(c.room);
+          var rm = cellRoomShort(c.room);
           html += '<tr><td class="today-per">オンデマンド</td><td class="today-time">—</td><td class="today-dur">—</td><td class="today-tap" data-today-course="' + c.code + '" data-today-day="' + di + '" data-today-period="7"><div class="today-name">' + esc(dispTitle(c)) + '</div>' + (rm ? '<span class="today-room">' + esc(rm) + '</span>' : "") + '<span class="today-chev">›</span></td></tr>';
         });
         var tb = document.getElementById("today-tbody");
@@ -12182,7 +12190,7 @@ function __splitGrading(rows){
               html += '<button type="button" class="cell course'+(on ? " rev-on" : "")+'" style="background:'+resBg(shim)+';color:'+resInk(shim)+'" data-rev="'+c.code+'" aria-pressed="'+(on ? "true" : "false")+'" aria-label="'+esc(dispTitle(c))+' '+DAYS[di]+p.n+'限 '+(p.s?p.s+'–'+p.e+' ':'')+'教室 '+esc(c.room)+(on ? "。単位は取得済み。タップで取り消し" : "。タップで単位を取れたことにする")+'">' +
                 (on ? '<span class="rev-check" aria-hidden="true">✓</span>' : '') +
                 '<span class="cn'+titleCls(shim)+'">'+titleHtml(shim)+'</span>' +
-                '<span class="room" style="color:'+pillTextOf(shim)+'">'+esc(c.room.split(" ")[0])+'</span></button>';
+                '<span class="room" style="color:'+pillTextOf(shim)+'">'+esc(cellRoom(c.room))+'</span></button>';
             } else {
               html += '<div class="cell empty" aria-hidden="true"></div>';
             }

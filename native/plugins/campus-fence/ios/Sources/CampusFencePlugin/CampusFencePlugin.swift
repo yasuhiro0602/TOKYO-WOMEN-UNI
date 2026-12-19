@@ -24,6 +24,19 @@ import UIKit
 ///   JS side has settled an entry it calls `ackEntryEvents` and the
 ///   stored copy is deleted. Entry events are never sent anywhere, and
 ///   the attendance records the JS side keeps contain no coordinates.
+/// - Duplicate-fix collapse (2026-12-19, ported from Sophia round68):
+///   several entry paths can reach `handleEntry` within seconds of
+///   one wake (load()'s requestState, registerFences' requestState,
+///   a fence crossing, an SLC-triggered state check, a JS boot-time
+///   requestCurrentFix). Each used to take its own `requestLocation()`
+///   once the previous finished, and iOS counts every background fix
+///   session toward its periodic background-location reminder. When
+///   the newest persisted entry fix is at most 120 s old, that fix IS
+///   the position evidence for this arrival and no new fix is taken;
+///   a waiting `requestCurrentFix` call is resolved with the stored
+///   fix instead. Evidence generation/storage/retention is untouched:
+///   crossing and state events are persisted before `handleEntry` is
+///   reached, and entry events are neither created nor deleted here.
 /// - `startUpdatingLocation` is never called anywhere in this plugin.
 /// - `requestCurrentFix` (Tokyo Women master2, 2026-12-12) lets JS ask
 ///   for the same one-shot fix on demand — used when the map tab
@@ -597,6 +610,21 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
 
     private func handleEntry(regionId: String, viaState: Bool = false, wake: String? = nil) {
         beginBackgroundTask()
+        // Duplicate-fix collapse (2026-12-19, Sophia round68 port):
+        // when the newest persisted entry fix is at most 120 s old it
+        // already evidences this arrival, so take no new fix. A fix
+        // already in flight is left alone (beginOneShot joins it).
+        // The crossing / state event for this arrival was persisted
+        // before handleEntry was called, so skipping the fix here
+        // discards no evidence.
+        if !fixInFlight, let fresh = freshStoredEntryFix() {
+            if let pending = oneShotCall {
+                oneShotCall = nil
+                pending.resolve(fresh)
+            }
+            endBackgroundTask()
+            return
+        }
         beginOneShot(regionId: regionId, viaState: viaState, wake: wake)
     }
 
@@ -707,6 +735,31 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
             }
         }
         endBackgroundTask()
+    }
+
+    /// The newest persisted entry-event fix as a fenceEnter-shaped
+    /// dictionary, when it is at most 120 s old; nil otherwise. Entry
+    /// events are fixes by construction (see persistEntryEvent) and
+    /// carry their own provenance tags, which are preserved as-is.
+    /// Used by handleEntry's duplicate-fix collapse.
+    private func freshStoredEntryFix() -> PluginCallResultData? {
+        guard let last = persistedEntryEvents().last,
+              let lat = Self.doubleValue(last["latitude"]),
+              let lon = Self.doubleValue(last["longitude"]),
+              let acc = Self.doubleValue(last["accuracy"]),
+              let ts = Self.doubleValue(last["time"]),
+              Date().timeIntervalSince1970 * 1000 - ts <= 120_000 else { return nil }
+        var fix: PluginCallResultData = [
+            "regionId": (last["regionId"] as? String) ?? "campus",
+            "latitude": lat,
+            "longitude": lon,
+            "accuracy": acc,
+            "time": NSNumber(value: Int(ts))
+        ]
+        if let id = last["id"] as? String { fix["id"] = id }
+        if let via = last["viaState"] as? Bool { fix["viaState"] = via }
+        if let wk = last["wake"] as? String { fix["wake"] = wk }
+        return fix
     }
 
     private func beginBackgroundTask() {

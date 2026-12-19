@@ -7258,7 +7258,7 @@ window.__loadScriptOnce = function(src){
         if (typeof window.__rgTtChanged === "function"){ try{ window.__rgTtChanged(); }catch(e){} }
       }
       var CHECK_LABEL = { pass:["照合：合格","b-pass"], part:["照合：一部","b-part"], not:["照合：未確認","b-not"] };
-      var SEGCOLORS = ["#9B1B30","#e08a2e","#0e7c7b","#3d5a99","#8a8f3d","#7a4f9d","#cf6f92","#96613a"];
+      var SEGCOLORS = ["#00B8A9","#8358F5","#F0408C","#FF9F1C","#34A853","#7a4f9d","#cf6f92","#96613a"];
       var attState = {}; /* code -> {a,l,x} (derived from per-session records) */
       var sessState = {}; /* code -> { planIndex: "a"|"l"|"x" } : which session was missed is kept, not just a count */
       /* ===== 授業計画・開催・出欠の分離モデル（2026-12-06 正式実装） =====
@@ -9111,9 +9111,36 @@ window.__loadScriptOnce = function(src){
       function saveProfile(){
         var name = (document.getElementById("pf-name").value || "").trim();
         var err = document.getElementById("pf-err");
-        if (!name){ err.textContent = "表示名を入力してください。"; var fn1 = document.getElementById("pf-name"); fn1.classList.add("pf-invalid"); fn1.addEventListener("input", function h1(){ fn1.classList.remove("pf-invalid"); fn1.removeEventListener("input", h1); }); fn1.focus({ preventScroll: true }); if (err.scrollIntoView) err.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-        var userId = (document.getElementById("pf-userid").value || "").trim().replace(/^@+/, "").toLowerCase();
-        if (!/^[a-z0-9_.]{3,20}$/.test(userId)){ err.textContent = "ユーザー名（@ID）は、半角の英数字と「_」「.」で3〜20文字にしてください。"; var fu1 = document.getElementById("pf-userid"); fu1.classList.add("pf-invalid"); fu1.addEventListener("input", function h2(){ fu1.classList.remove("pf-invalid"); fu1.removeEventListener("input", h2); }); fu1.focus({ preventScroll: true }); if (err.scrollIntoView) err.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+        /* エラー文（#pf-err）は保存ボタンの直上に出る。入力欄へフォーカスを
+           移すと画面が跳んで文が見えなくなるため、表示後は保存ボタンごと
+           画面内へ寄せ、メッセージが必ず目に入るようにする。 */
+        function pfShowErr(){
+          var tgt = document.getElementById("pf-save") || err;
+          setTimeout(function(){ if (tgt && tgt.scrollIntoView) tgt.scrollIntoView({ block: "center", behavior: "smooth" }); }, 80);
+        }
+        function pfFieldErr(input, msg){
+          err.textContent = msg;
+          if (input){
+            input.classList.add("pf-invalid");
+            input.addEventListener("input", function h(){ input.classList.remove("pf-invalid"); input.removeEventListener("input", h); });
+            input.focus({ preventScroll: true });
+          }
+          pfShowErr();
+        }
+        if (!name){ pfFieldErr(document.getElementById("pf-name"), "表示名を入力してください。"); return; }
+        var idInput = document.getElementById("pf-userid");
+        var userId = (idInput.value || "").trim().replace(/^@+/, "").toLowerCase();
+        /* @ID の検証は「@ID を変更したときだけ」行う。シートを開いた時点の
+           値（pfDraft.userId）と入力欄の生値を比べ、触っていなければ検証
+           しない。既存の @ID が空欄・大文字・ハイフン・日本語などで現在の
+           形式に合わないアカウントでも、名前・写真など他の項目の保存が
+           @ID の状態に引きずられて失敗し続ける不具合の修正（全大学共通）。 */
+        var initialId = (pfDraft && typeof pfDraft.userId === "string") ? pfDraft.userId : (profile.userId || "");
+        var idChanged = (idInput.value || "") !== initialId;
+        if (idChanged && userId && !/^[a-z0-9_.]{3,20}$/.test(userId)){ pfFieldErr(idInput, "ユーザー名（@ID）は、半角の英数字と「_」「.」で3〜20文字にしてください。"); return; }
+        /* 未変更なら既存の @ID をそのまま保持する（正規化で勝手に書き換えない）。
+           変更の結果が空なら「未設定」として保存を通す（保存後に案内を出す）。 */
+        if (!idChanged) userId = profile.userId || "";
         var prevName = profile.name;
         var prevUserId = profile.userId;
         profile.name = name;
@@ -9139,6 +9166,8 @@ window.__loadScriptOnce = function(src){
            永続化されなかった）。 */
         if (typeof __save === "function") __save();
         document.getElementById("sheet-profile").classList.remove("on");
+        /* @ID 未設定のまま保存した場合は、エラーではなく案内を出す */
+        if (!userId && typeof showSylToast === "function") showSylToast("@ID は未設定です（友だち追加に使います）");
         /* 第9弾：ログイン中は @ID・表示名の変更を Firestore の users/{uid} にも
            保存する（@ID の重複チェック付き）。重複していたらローカル側も
            元に戻して編集シートを開き直し、理由を表示する。通信エラーの
@@ -9156,6 +9185,7 @@ window.__loadScriptOnce = function(src){
               if (idInput) idInput.value = userId;
               var errTaken = document.getElementById("pf-err");
               if (errTaken) errTaken.textContent = "そのユーザー名は既に使われています";
+              pfShowErr();
               try { pfRenderPreview(); } catch (e) {}
             }
           }).catch(function(){ /* 通信失敗時もローカル変更は保持する */ });
@@ -9173,6 +9203,7 @@ window.__loadScriptOnce = function(src){
               if (errProf) errProf.textContent = res.reason === "toolarge"
                 ? "画像が大きすぎてサーバーに保存できませんでした。別の画像を選んでください。（この端末には保存されています）"
                 : "サーバーへの保存に失敗しました。通信環境を確認して、もう一度保存してください。（この端末には保存されています）";
+              pfShowErr();
             }
           }).catch(function(){ /* ブリッジ自体の失敗時も端末内の変更は保持する */ });
         }
@@ -10290,7 +10321,7 @@ function __splitGrading(rows){
         }).join("") + '</div><ul class="grade-legend">' + gradList.map(function(x){
           var g = x.g; var seg = SEGCOLORS[x.i%SEGCOLORS.length]; var gv = (g[2] === "" || g[2] == null) ? 0 : g[2];
           var gn = (g[1] && g[1] !== "\uFF08なし\uFF09" && g[1] !== "なし") ? g[1] : "";
-          return '<li><span class="dot" style="background:'+seg+'"></span><span>'+esc(g[0])+(gn?'<span class="gn">'+esc(gn)+'</span>':"")+'</span><span class="pc" style="color:'+seg+'">'+gv+'%</span></li>';
+          return '<li><span class="dot" style="background:'+seg+'"></span><span>'+esc(g[0])+(gn?'<span class="gn">'+esc(gn)+'</span>':"")+'</span><span class="pc">'+gv+'%</span></li>';
         }).join("") + '</ul>' : '';
         if (!sessState[code]) sessState[code] = {};
         var SESS_LABEL = { a:"出席", l:"遅刻", x:"欠席", c:"休講" };

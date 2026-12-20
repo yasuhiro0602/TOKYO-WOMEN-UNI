@@ -17012,6 +17012,14 @@ function __splitGrading(rows){
             if (remote[j].uid === myUid && remote[j].year === year) return remote[j];
           }
         }
+        /* 「自分のレビュー」一覧用に読み込んだ自分の分（crevRemoteMine）も
+           探す。これが無いと、他端末で投稿して端末内に無いレビューは編集
+           フォームに読み込まれず、新規投稿（空欄）として開いてしまう
+           （master25・康裕実機報告 2026-12-21） */
+        for (var m = 0; m < crevRemoteMine.length; m++){
+          var rr = crevRemoteMine[m];
+          if (crevKey(rr.code, rr.teacher) === k && rr.year === year) return rr;
+        }
         return null;
       }
       function crevAvg(list, key){
@@ -17583,6 +17591,16 @@ function __splitGrading(rows){
           }
         } catch (e) {}
         var mine = crevMineFor(c.code, c.teacher, CREV_YEAR);
+        /* リモート側で見つかった自分のレビューは、端末内にも取り込んで
+           から更新する（__save で端末内に残り、次回も編集できる。
+           master25） */
+        if (mine && myReviews.indexOf(mine) < 0){
+          var adopted = {};
+          for (var ak in mine) adopted[ak] = mine[ak];
+          adopted.mine = true;
+          myReviews.push(adopted);
+          mine = adopted;
+        }
         var saved = null;
         if (mine){
           mine.rakutan = crvForm.rakutan; mine.juujitsu = crvForm.juujitsu; mine.osusume = crvForm.osusume;
@@ -19436,10 +19454,30 @@ function __splitGrading(rows){
             var r = null;
             crevMineAll().forEach(function(x){ if (x.id === id) r = x; });
             if (!r) return;
-            var c = (typeof byCode === "function") ? byCode(r.code) : null;
-            if (!c) return;
-            document.getElementById("sheet-creview-mine").classList.remove("on");
-            openCreview(c, "form");
+            var open = function(){
+              var c = (typeof byCode === "function") ? byCode(r.code) : null;
+              if (!c){
+                /* カタログに無い科目のレビュー（過年度カタログ等）でも編集を
+                   諦めない: レビュー自身の情報から科目の仮オブジェクトを
+                   組んでフォームを開く。黙って無反応にしない
+                   （master25・康裕実機報告 2026-12-21） */
+                c = { code: r.code, teacher: r.teacher || "", title: r.code,
+                      term: r.term === "秋学期" ? "autumn" : (r.term === "集中" ? "集中" : "spring"),
+                      credits: 0, day: -1, period: 0 };
+              }
+              document.getElementById("sheet-creview-mine").classList.remove("on");
+              openCreview(c, "form");
+            };
+            /* 起動直後は COURSES に時間割の科目しか無く、カタログ
+               （courses-light.js）未到着の間は、時間割に入っていない科目の
+               科目引きが null になり、編集タップが無言で捨てられていた
+               （上智で特定された原因と同構造。マイページはカタログの
+               ロードを開始しない）。未到着なら到着を待ってから開く */
+            var cNow = (typeof byCode === "function") ? byCode(r.code) : null;
+            if (cNow) { open(); return; }
+            if (typeof window.__ensureLight === "function"){
+              window.__ensureLight().then(open, open);
+            } else open();
           });
         });
         body.querySelectorAll("[data-crvdel]").forEach(function(b){
@@ -19463,6 +19501,10 @@ function __splitGrading(rows){
       (function(){
         var b = document.getElementById("me-creview-open");
         if (b) b.addEventListener("click", function(){
+          /* 「自分のレビュー」を開く時点でカタログのロードも始める
+             （編集時の科目引きが未到着で null にならないように。
+             master25） */
+          if (typeof window.__ensureLight === "function"){ try { window.__ensureLight(); } catch (e) {} }
           renderCrevMine();
           document.getElementById("sheet-creview-mine").classList.add("on");
         });
@@ -23213,6 +23255,20 @@ window.__catChip = function(c){
    （康裕実機報告 2026-12-20）。閉じている間は従来どおり固定高で
    1画面フィットを維持する。 */
 #view-tt .tt-fill.cb-open{ height:auto; min-height:calc(100% + 110px); }
+</style>
+<style id="chapel-size-fix">
+/* master25 (2026-12-21): 礼拝行ぶんの幾何補正（東女専用）。
+   東女のグリッドには上智に無い礼拝行（16px + gap 2px = 18px）が
+   1限と2限の間にある。ttfill-fix が上智と同一（総高固定）のままだと、
+   この 18px を 1fr の時限行が分け合い、セル高が上智より 3.2px
+   短くなって罫線位置が累積でずれる（康裕実機報告 2026-12-21。
+   440x956・バー表示・全限＋オンデマ行ありの端末条件で再現:
+   上智セル 121.8 / 東女 118.6）。そこで .tt-fill の高さを礼拝行の
+   18px ぶんだけ伸ばし（110 + 18 = 128）、1fr セル高とオンデマ行高を
+   上智と完全一致させる。グリッド総高は礼拝行の実在ぶん上智より
+   18px 大きい。cb-open の下限も同値に揃える。 */
+#view-tt .tt-fill{ height:calc(100% + 128px); }
+#view-tt .tt-fill.cb-open{ min-height:calc(100% + 128px); }
 </style>
 <style id="attmodel-fix">
       #sheet-course .plan li.plan-note{ color:var(--app-sub); cursor:default; }

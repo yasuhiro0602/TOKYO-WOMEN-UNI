@@ -12317,6 +12317,10 @@ function __splitGrading(rows){
            同じ部品で内訳を描き、見出し右上の丸いシェブロンで開閉できる（状態は独立）。 */
         var bar = document.getElementById("tt-credits-bar");
         if (bar){
+          /* round70: 内訳の開閉に合わせて .tt-fill の固定高を解除/復帰する
+             （CSS の .cb-open ルールと対。理由は ttfill-fix 内の注記参照） */
+          var fill = bar.parentElement;
+          if (fill && fill.classList) fill.classList.toggle("cb-open", !!termBarOpen);
           var total = curCreditsTotal();
           bar.innerHTML = '<button type="button" class="cb-head" id="tt-credits-toggle" aria-expanded="'+(termBarOpen ? "true" : "false")+'" aria-controls="tt-credits-detail">' +
             '<span class="cb-label"><b>今学期の合計単位数</b></span>' +
@@ -23186,20 +23190,29 @@ window.__catChip = function(c){
    flex-grow/shrink correct it (harness-verified 2026-12-07: stale 300px
    and 900px inline heights both render at the exact fill height).
    Rows/cells/times/オンデマ行 untouched; the tab bar is untouched.
-   Wide-screen max-height caps (780/820px) and the short-screen
-   min-heights still apply, as before.
-   master21 (2026-12-20): the 2026-12-08 TWCU-only deviation above
-   (min-height:0 on .tt inside .tt-fill) is reverted to match
-   Aoyama exactly. With the floor gone, opening the credits bar's
-   breakdown shrank the grid itself inside the fixed-height flex
-   column and squashed the cells (user report 2026-12-20). With
-   the floor restored, the breakdown expands in normal flow: the
-   page grows downward and the cells keep their height. */
+   Wide-screen max-height caps (780/820px) still apply, as before.
+   2026-12-08: the legacy short-screen min-height floor on .tt
+   (540px / 480px) is neutralised inside .tt-fill (min-height:0
+   above). With #fitgrid-js gone it clamped the grid taller than
+   the space left under the appbar/week strips, pushing the grid's
+   last row (オンデマ) underneath the tab bar.
+   master24 (2026-12-20): セルサイズを上智に統一するため、東女独自
+   だった floor 依存（master21 の青学方式）をやめ、上智の現行
+   ttfill-fix と同一ルールに揃えた。単位内訳を開いた時にグリッドが
+   floor まで縮んでセルが潰れる問題は、上智 round70 の cb-open
+   （開いた時だけラッパーを伸ばす）で解消する。パネルが通常フロー
+   で下に展開する点は master21 の目的どおり。 */
 #view-tt .tt-fill{ display:flex; flex-direction:column; height:calc(100% + 110px); }
 #view-tt .tt-fill .appbar, #view-tt .tt-fill #announce-banner,
 #view-tt .tt-fill .next-strip, #view-tt .tt-fill .tt-dash,
 #view-tt .tt-fill .credits-bar{ flex:0 0 auto; }
-#view-tt .tt-fill .tt{ flex:1 1 auto; height:auto; }
+#view-tt .tt-fill .tt{ flex:1 1 auto; height:auto; min-height:0; }
+/* round70 (2026-12-20): 単位内訳を開いた時だけラッパーを内容に合わせて
+   伸ばせるようにする。固定高のままだと、開いた内訳の高さぶんグリッドが
+   flex で潰され、セル内容がグリッド枠をはみ出して内訳リストに重なる
+   （康裕実機報告 2026-12-20）。閉じている間は従来どおり固定高で
+   1画面フィットを維持する。 */
+#view-tt .tt-fill.cb-open{ height:auto; min-height:calc(100% + 110px); }
 </style>
 <style id="attmodel-fix">
       #sheet-course .plan li.plan-note{ color:var(--app-sub); cursor:default; }

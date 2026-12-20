@@ -10627,7 +10627,7 @@ function __splitGrading(rows){
             var sv = sessState[code][mi] || "";
             var auto = (!sv && geoEnabled && geoPerCourse[code] !== false) ? autoRecordFor(code, mi) : null;
             if (auto){
-              return extra.concat(['<li class="sess has-auto'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回は善福寺キャンパスにいた記録から自動で「'+SESS_LABEL[auto.kind]+'」と記録されています（タップで本人記録に直せます）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'<span class="auto-badge">善福寺で自動</span></span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip s'+(auto.kind==="a"?"aa":"al")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+GEO_AUTO_LABEL[auto.kind]+'</span></li>']);
+              return extra.concat(['<li class="sess has-auto'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回は善福寺キャンパスにいた記録から自動で「'+SESS_LABEL[auto.kind]+'」と記録されています（タップで本人記録に直せます）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'</span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip s'+(auto.kind==="a"?"aa":"al")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+GEO_AUTO_LABEL[auto.kind]+'</span></li>']);
             }
             return extra.concat(['<li class="sess'+(cur?' cur':"")+'" data-sess="'+mi+'" role="button" tabindex="0" aria-label="第'+it.kai+'回の出欠を記録（タップで 出席→遅刻→欠席→休講→未記録）"><span class="wn">'+it.kai+'</span><span>'+esc(topic)+'</span>'+(cur?'<span class="thisweek">今週</span>':"")+'<span class="sess-chip '+(sv?("s"+sv):"")+'" data-chip="'+mi+'"'+(cur?' style="margin-left:6px"':"")+'>'+(sv?SESS_LABEL[sv]:"未記録")+'</span></li>']);
           }).reduce(function(a,b){ return a.concat(b); }, []).join("");
@@ -10701,7 +10701,7 @@ function __splitGrading(rows){
           courseSchedHTML(c) +
           '<div class="panel"><div class="ph">成績評価</div>'+gradHtml+'</div>' +
           '<div class="panel"><div class="ph">授業計画 <span class="weekpill">'+curWeekFor(c.term)+'週目</span></div>'+planHtml+
-            (geoAutos.some(function(d){ return d.code===code && geoEnabled && geoPerCourse[code] !== false; }) ? '<p class="src-note" style="margin-top:10px;line-height:1.75"><b>善福寺で自動</b>＝善福寺キャンパスにいた記録で埋まった回<br>違ったらその回をタップで修正（本人記録が優先）<br>確定は不要</p>' : '') +
+            (geoAutos.some(function(d){ return d.code===code && geoEnabled && geoPerCourse[code] !== false; }) ? '<p class="src-note" style="margin-top:10px;line-height:1.75">違ったらその回をタップで修正（本人記録が優先）<br>確定は不要</p>' : '') +
             '<p class="src-note" style="margin-top:8px">この授業は全'+sessionItems(c).length+'回です' + (function(){ var pi = planItems(c); var np = 0, nn = 0; pi.forEach(function(x){ if (x.kind === "p") np++; if (x.kind === "n") nn++; }); var t = ""; if (np) t += "。部の概要" + np + "件"; if (nn) t += (np ? "と" : "。") + "備考" + nn + "件"; if (t) t += "は授業回数に含めていません"; return t; })() + '。進行は休講・補講で前後します。各回をタップすると、その回だけの出欠を記録できます。</p>' + (planConf(c) === 'unresolved' ? '<p class="src-note" style="margin-top:8px">この科目はシラバスの記載形式のため、授業内容と開催回の対応が確定していません。出欠は開催順に記録されます。</p>' : '') + '</div>' +
           (function(){
             var nf = {};
@@ -23167,17 +23167,20 @@ window.__catChip = function(c){
    flex-grow/shrink correct it (harness-verified 2026-12-07: stale 300px
    and 900px inline heights both render at the exact fill height).
    Rows/cells/times/オンデマ行 untouched; the tab bar is untouched.
-   Wide-screen max-height caps (780/820px) still apply, as before.
-   2026-12-08: the legacy short-screen min-height floor on .tt
-   (540px / 480px) is neutralised inside .tt-fill (min-height:0
-   above). With #fitgrid-js gone it clamped the grid taller than
-   the space left under the appbar/week strips, pushing the grid's
-   last row (オンデマ) underneath the tab bar. */
+   Wide-screen max-height caps (780/820px) and the short-screen
+   min-heights still apply, as before.
+   master21 (2026-12-20): the 2026-12-08 TWCU-only deviation above
+   (min-height:0 on .tt inside .tt-fill) is reverted to match
+   Aoyama exactly. With the floor gone, opening the credits bar's
+   breakdown shrank the grid itself inside the fixed-height flex
+   column and squashed the cells (user report 2026-12-20). With
+   the floor restored, the breakdown expands in normal flow: the
+   page grows downward and the cells keep their height. */
 #view-tt .tt-fill{ display:flex; flex-direction:column; height:calc(100% + 110px); }
 #view-tt .tt-fill .appbar, #view-tt .tt-fill #announce-banner,
 #view-tt .tt-fill .next-strip, #view-tt .tt-fill .tt-dash,
 #view-tt .tt-fill .credits-bar{ flex:0 0 auto; }
-#view-tt .tt-fill .tt{ flex:1 1 auto; height:auto; min-height:0; }
+#view-tt .tt-fill .tt{ flex:1 1 auto; height:auto; }
 </style>
 <style id="attmodel-fix">
       #sheet-course .plan li.plan-note{ color:var(--app-sub); cursor:default; }

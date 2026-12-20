@@ -5,7 +5,7 @@
    - courses-light.js / courses-rich-*.js は起動高速化のためプリキャッシュ対象外。
      初回取得時にキャッシュされ、以降は stale-while-revalidate で使う。
    VERSION はビルド時に index.html の MD5 先頭10桁を刻印する。 */
-const VERSION = "dab04fafb3";
+const VERSION = "ec57becec2";
 const CACHE_NAME = "tokyo-womens-" + VERSION;
 const PRECACHE = [
   "./",

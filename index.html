@@ -7002,6 +7002,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             </div>
             <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができます。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
             <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
+            <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master26-8752a1263e</div>
             
           </div>
 
@@ -9446,6 +9447,13 @@ window.__loadScriptOnce = function(src){
       }
 
       function byCode(code){ for (var i=0;i<COURSES.length;i++) if (COURSES[i].code===code) return COURSES[i]; return null; }
+      /* master26: コードの型違い（数値で保存されたレビュー等）でも科目が
+         引けるよう、文字列化／数値化して引き直すフォールバック。
+         byCode 本体（厳密一致）は他の経路で使われているため無変更 */
+      function byCodeLoose(code){ var c0 = byCode(code); if (c0) return c0;
+        if (typeof code === "number") return byCode(String(code));
+        if (typeof code === "string" && code !== "" && !isNaN(Number(code))) return byCode(Number(code));
+        return null; }
       /* 履修登録（別スクリプト）から授業詳細を開くための橋渡し。
          時間割セルタップと同じ openCourse をそのまま使うので、成績評価・
          授業計画・授業の概要など表示内容は時間割側と完全に一致する。
@@ -9523,6 +9531,9 @@ window.__loadScriptOnce = function(src){
          あれば ON を初期値にして、置いた科目が黙って消えて見える事故を防ぐ。 */
       var TT_MAXP = 5;      /* TWCU default: 5 periods (6 exists only for graduate courses) */      /* 初期表示は 5（表示する最大の時限：5 / 6） */
       var TT_SHOW_OD = true; /* オンデマンド行の表示 */
+      var TT_SHOW_OD_USERSET = false; /* master26: 設定シートで本人が OD トグルを
+        操作した印。保存・復元でこの印がある値だけを本人の意思として扱い、
+        印の無い旧保存値（導出 false の固定化と区別できない）は救済対象にする */
       var TT_SHOW_SAT = false; /* 土曜日の表示（第20弾。初回は復元時に配置から初期化） */
       /* Part1 A: semantic break hints only (not a display-name field — the formal
          title is always shown in full). Each segment becomes its own line so a word
@@ -16748,6 +16759,7 @@ function __splitGrading(rows){
       });
       document.getElementById("ttset-od").addEventListener("click", function(){
         TT_SHOW_OD = !TT_SHOW_OD;
+        TT_SHOW_OD_USERSET = true; /* master26: 本人の明示操作の印。以後の復元でこの値が本人の意思として固定される */
         renderTT(); renderTTSet();
         if (typeof __save === "function") __save();
       });
@@ -17020,7 +17032,27 @@ function __splitGrading(rows){
           var rr = crevRemoteMine[m];
           if (crevKey(rr.code, rr.teacher) === k && rr.year === year) return rr;
         }
-        return null;
+        /* master26: 年度違いの自分のレビューも編集対象にする。CREV_YEAR
+           決め打ちの完全一致だけだと、年度の違うレビュー（例: 2025年度に
+           履修・投稿した分）は編集フォームに読み込まれず空の新規フォーム
+           が開き、保存すると別レコードとして二重投稿になっていた
+           （master25 の既知残置・康裕実機報告 2026-12-21）。完全一致が
+           無い場合だけ、年度を問わず一番新しい自分の分を返す。保存側は
+           そのレコードを年度を保ったまま更新する */
+        var bestAny = null;
+        function considerAny(r){ if (!bestAny || (r.ts || 0) > (bestAny.ts || 0)) bestAny = r; }
+        for (var a2 = 0; a2 < myReviews.length; a2++){
+          if (crevKey(myReviews[a2].code, myReviews[a2].teacher) === k) considerAny(myReviews[a2]);
+        }
+        if (myUid && remote){
+          for (var b2 = 0; b2 < remote.length; b2++){
+            if (remote[b2].uid === myUid) considerAny(remote[b2]);
+          }
+        }
+        for (var n2 = 0; n2 < crevRemoteMine.length; n2++){
+          if (crevKey(crevRemoteMine[n2].code, crevRemoteMine[n2].teacher) === k) considerAny(crevRemoteMine[n2]);
+        }
+        return bestAny;
       }
       function crevAvg(list, key){
         var s = 0, n = 0;
@@ -17437,7 +17469,10 @@ function __splitGrading(rows){
           tags: mine ? (mine.tags || []).slice() : [],
           line: mine ? (mine.line || "") : "",
           comment: mine ? (mine.comment || "") : "",
-          editing: !!mine
+          editing: !!mine,
+          /* master26: 編集対象の年度（年度違いのレビューはその年度を
+             表示・保持する。新規投稿は CREV_YEAR） */
+          year: mine ? mine.year : CREV_YEAR
         };
         var ttl = document.getElementById("creview-ttl");
         if (ttl) ttl.textContent = "授業レビュー";
@@ -17471,7 +17506,7 @@ function __splitGrading(rows){
         var inTT = false;
         try { inTT = (typeof IN_TT !== "undefined" && IN_TT.indexOf(c.code) >= 0) || (typeof isPlaced === "function" && isPlaced(c)); } catch (e) {}
         var h = '<div class="acard"><h3 class="crv-form-title">' + esc(dispTitle(c)) + '（担当：' + esc(c.teacher || "") + '）</h3>' +
-          '<p class="crv-term">' + CREV_YEAR + '年度・' + crevTermLabel(c) + 'に履修</p>' +
+          '<p class="crv-term">' + (crvForm.year || CREV_YEAR) + '年度・' + crevTermLabel(c) + 'に履修</p>' +
           crvStarRow("rakutan", "楽単度") +
           crvStarRow("juujitsu", "内容充実度") +
           crvStarRow("failRisk", "落単度") +
@@ -19441,7 +19476,7 @@ function __splitGrading(rows){
         }
         var h = '<div class="acard"><h3>自分のレビュー（' + mineAll.length + '件）</h3><p class="crv-note" style="margin:0 0 10px">名前は出ません（学部・学年・学期だけ表示）。後から直せます。</p>';
         mineAll.slice().sort(function(a, b){ return b.ts - a.ts; }).forEach(function(r){
-          var c = (typeof byCode === "function") ? byCode(r.code) : null;
+          var c = (typeof byCodeLoose === "function") ? byCodeLoose(r.code) : null;
           var title = c ? dispTitle(c) : r.code;
           h += '<div class="crv-mine-row"><div class="grow"><div class="t">' + esc(title) + '</div><div class="m">' + r.year + '年 ' + esc(r.term || "") + ' ・ 楽単 ' + (r.rakutan || "－") + '／充実 ' + (r.juujitsu || "－") + (r.failRisk ? ' ・ 落単度 ' + r.failRisk : '') + (r.testDiff ? ' ・ テスト難易度 ' + r.testDiff : '') + (r.attendance ? ' ・ 出席 ' + esc(r.attendance) : '') + (r.grade && r.grade !== "言わない" ? ' ・ ' + esc(r.grade) + 'で取得' : '') + (crevPostedLabel(r) ? ' ・ ' + crevPostedLabel(r) : '') + '</div></div>' +
             '<button type="button" class="crv-mine-btn" data-crvedit="' + r.id + '">編集</button><button type="button" class="crv-mine-btn del" data-crvdel="' + r.id + '">削除</button></div>';
@@ -19455,7 +19490,7 @@ function __splitGrading(rows){
             crevMineAll().forEach(function(x){ if (x.id === id) r = x; });
             if (!r) return;
             var open = function(){
-              var c = (typeof byCode === "function") ? byCode(r.code) : null;
+              var c = (typeof byCodeLoose === "function") ? byCodeLoose(r.code) : null;
               if (!c){
                 /* カタログに無い科目のレビュー（過年度カタログ等）でも編集を
                    諦めない: レビュー自身の情報から科目の仮オブジェクトを
@@ -19473,7 +19508,7 @@ function __splitGrading(rows){
                科目引きが null になり、編集タップが無言で捨てられていた
                （上智で特定された原因と同構造。マイページはカタログの
                ロードを開始しない）。未到着なら到着を待ってから開く */
-            var cNow = (typeof byCode === "function") ? byCode(r.code) : null;
+            var cNow = (typeof byCodeLoose === "function") ? byCodeLoose(r.code) : null;
             if (cNow) { open(); return; }
             if (typeof window.__ensureLight === "function"){
               window.__ensureLight().then(open, open);
@@ -19591,7 +19626,7 @@ function __splitGrading(rows){
           placedRecs: __placedRecs,
           ov: ov, sess: sessState, attRec: collectAttRec(), attDel: attDel, attModel: 2, sessTs: sessTs,
           geo: { e: geoEnabled, per: geoPerCourse, autos: geoAutos, entries: geoEntryLedger, pending: geoPendingEntries, dayLog: geoDayLog, exitLog: geoExitLedger, mon: geoMonitorSeen, v: 4 },
-          prof: prof, ttMaxP: TT_MAXP, ttShowSat: TT_SHOW_SAT, ttShowOd: TT_SHOW_OD,
+          prof: prof, ttMaxP: TT_MAXP, ttShowSat: TT_SHOW_SAT, ttShowOd: TT_SHOW_OD, ttShowOdUserSet: TT_SHOW_OD_USERSET,
           tasks: tasks, taskSeq: taskSeq, taskManualIds: taskManualIds, taskHistory: taskHistory,
           crev: myReviews, crevSeq: myReviewSeq, crevHelp: crevHelpful, crevRep: crevReported, ttAdded: ttAddedAt,
           myEvents: myEvents, myEventSeq: myEventSeq, dateOv: dateOverrides,
@@ -19730,8 +19765,19 @@ function __splitGrading(rows){
              隠れるとそのセルも見えなくなるため）。 */
           if (typeof d.ttShowSat === "boolean") TT_SHOW_SAT = d.ttShowSat;
           else TT_SHOW_SAT = COURSES.some(function(c){ return isPlaced(c) && c.day === 5; });
-          if (typeof d.ttShowOd === "boolean") TT_SHOW_OD = d.ttShowOd;
-          else TT_SHOW_OD = COURSES.some(function(c){ return isPlaced(c) && c.period === 7; });
+          /* master26: ttShowOd の救済移行。旧保存値には「本人が設定で
+             オフにした」のか「初回導出の false が __save で固定された」
+             のかを区別する印が無い。固定化された端末では OD 行が消え、
+             時限セルが上智より約18px 長くなる（康裕実機報告 2026-12-21:
+             『修正後ながくなってない？』。実測: OD 行なし 139.7px /
+             上智 OD 行あり 121.8px）。そこで、設定シートで本人が操作
+             した印（ttShowOdUserSet）がある保存値だけを本人の意思とし
+             て採用し、印の無い旧保存値はコード既定の true（OD 行を
+             表示）に戻す。旧版で明示的にオフにした人も一度だけ行が
+             戻るが、再度オフにすれば印が付き以後は固定される。 */
+          if (d.ttShowOdUserSet === true) TT_SHOW_OD_USERSET = true;
+          if (TT_SHOW_OD_USERSET && typeof d.ttShowOd === "boolean") TT_SHOW_OD = d.ttShowOd;
+          else TT_SHOW_OD = true;
         } catch (e) {}
         try { if (Array.isArray(d.tasks)) __repArr(tasks, d.tasks); } catch (e) {}
         try { if (Array.isArray(d.taskHistory)) __repArr(taskHistory, d.taskHistory); } catch (e) {}

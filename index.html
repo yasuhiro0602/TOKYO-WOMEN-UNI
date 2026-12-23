@@ -3741,7 +3741,15 @@ html[data-appearance="light"] .pd-act-del{ background:#fbe0e4; color:#93303f; }
 #view-announce .adm-row.ann-unread .adm-t{ font-weight:800; color:var(--app-ink); }
 #view-announce .adm-row.ann-read .adm-t{ font-weight:600; color:var(--app-sub); }
 #view-announce .adm-row.ann-read .adm-c{ color:var(--app-sub); }
-</style><style id="ann-appbar-fix">/* 第39弾：時間割バーのお知らせベル。未読バッジはドロワー項目と共通の .ann-unread を右上のドット表示にする */ .ann-unread[hidden]{ display:none !important; } #view-tt .appbar #btn-ann{ position:relative; } #view-tt .appbar #btn-ann .ann-dot{ position:absolute; top:-5px; right:-6px; margin:0; min-width:17px; height:17px; padding:0 5px; font-size:10px; } /* タイトル位置の補正（第40弾で再計算）：ベル追加（+52px）とマップピン削除（−52px）が相殺するため補正は不要。右列 ann(44)+cal(44)+gear(38)＋gap 分は第39弾以前と同幅で、ピル中心オフセットは従来どおり */ #view-tt .appbar .sem-pill{ margin-left:0; }</style><style id="admin-user">#view-admin-user{ padding:6px 10px 0; } #view-admin-user .tk2-bar-title{ flex:1; text-align:center; font-size:15.5px; font-weight:800; color:var(--app-ink); } #view-admin-user .rev-wrap{ padding:2px 2px 24px; display:flex; flex-direction:column; gap:16px; } .adm-searchrow{ display:flex; gap:8px; margin-bottom:10px; } .adm-searchrow .adm-filter{ flex:1; margin-bottom:0; } .adm-gobtn{ border:1.5px solid var(--app-line); background:var(--app-card); color:var(--app-ink); border-radius:12px; padding:0 16px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; flex:none; } .adm-hit{ display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box; text-align:left; background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:12px 14px; font:inherit; cursor:pointer; color:var(--app-ink); } .adm-hit-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; } .admu-prof{ background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; }</style><style id="admin35">#view-admin-dash .tk2-bar-title, #view-admin-announce .tk2-bar-title, #view-admin-ad .tk2-bar-title, #view-admin-logs .tk2-bar-title, #view-admin-feedback .tk2-bar-title, #view-feedback .tk2-bar-title{ flex:1; text-align:center; font-size:15.5px; font-weight:800; color:var(--app-ink); } #view-admin-dash, #view-admin-announce, #view-admin-ad, #view-admin-logs, #view-admin-feedback, #view-feedback{ padding:6px 10px 0; } #view-admin-dash .rev-wrap, #view-admin-announce .rev-wrap, #view-admin-ad .rev-wrap, #view-admin-logs .rev-wrap, #view-admin-feedback .rev-wrap, #view-feedback .rev-wrap{ padding:2px 2px 24px; display:flex; flex-direction:column; gap:16px; } .adm-btn.armed{ background:var(--claret); color:#fff; border-color:var(--claret); } .admd-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .admd-stat{ background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:3px; } .admd-num{ font-size:24px; font-weight:800; color:var(--app-ink); line-height:1.15; } .admd-lab{ font-size:12px; font-weight:700; color:var(--app-sub); } .admd-line{ display:flex; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--app-ink); padding:5px 2px; border-bottom:1px solid var(--app-line); } .admd-line:last-child{ border-bottom:none; } .admd-line b{ font-weight:800; } .adm-input, .adm-textarea, .adm-select{ width:100%; box-sizing:border-box; padding:11px 12px; border:1.5px solid var(--app-line); border-radius:12px; font:inherit; font-size:14px; background:var(--app-card); color:var(--app-ink); } .adm-textarea{ min-height:110px; resize:vertical; line-height:1.6; } .adm-form{ display:flex; flex-direction:column; gap:10px; } .adm-chip{ display:inline-block; font-size:11px; font-weight:800; color:var(--claret); border:1.5px solid var(--claret); border-radius:999px; padding:1px 8px; } .adm-chip.done{ color:var(--app-sub); border-color:var(--app-line); } #announce-banner{ background:var(--claret-soft); border:1px solid var(--claret); border-radius:14px; padding:12px 14px; margin:0 0 10px; display:flex; gap:10px; align-items:flex-start; } #announce-banner[hidden]{ display:none; } .ann-main{ flex:1; min-width:0; } .ann-t{ font-size:14px; font-weight:800; color:var(--app-ink); } .ann-b{ font-size:13px; color:var(--app-ink); line-height:1.65; margin-top:3px; white-space:pre-wrap; } .ann-x{ border:none; background:none; color:var(--app-sub); font-size:18px; font-weight:700; cursor:pointer; padding:0 2px; line-height:1; flex:none; }</style><style id="edit-ov-style">.eov-row{ display:flex; gap:8px; } .eov-row input, .eov-row select{ flex:1; min-width:0; padding:10px; border-radius:10px; border:1.5px solid var(--app-line); font:inherit; font-size:14px; background:var(--app-card,#fff); color:var(--app-ink); } .eov-item{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13px; font-weight:700; color:var(--app-ink); }</style>
+</style><style id="ann-appbar-fix">/* 第39弾：時間割バーのお知らせベル。未読バッジはドロワー項目と共通の .ann-unread を右上のドット表示にする */ .ann-unread[hidden]{ display:none !important; } #view-tt .appbar #btn-ann{ position:relative; } #view-tt .appbar #btn-ann .ann-dot{ position:absolute; top:-5px; right:-6px; margin:0; min-width:17px; height:17px; padding:0 5px; font-size:10px; } /* タイトル位置の補正（第40弾で再計算）：ベル追加（+52px）とマップピン削除（−52px）が相殺するため補正は不要。右列 ann(44)+cal(44)+gear(38)＋gap 分は第39弾以前と同幅で、ピル中心オフセットは従来どおり */ #view-tt .appbar .sem-pill{ margin-left:0; }</style><style id="admin-user">#view-admin-user{ padding:6px 10px 0; } #view-admin-user .tk2-bar-title{ flex:1; text-align:center; font-size:15.5px; font-weight:800; color:var(--app-ink); } #view-admin-user .rev-wrap{ padding:2px 2px 24px; display:flex; flex-direction:column; gap:16px; } .adm-searchrow{ display:flex; gap:8px; margin-bottom:10px; } .adm-searchrow .adm-filter{ flex:1; margin-bottom:0; } .adm-gobtn{ border:1.5px solid var(--app-line); background:var(--app-card); color:var(--app-ink); border-radius:12px; padding:0 16px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; flex:none; } .adm-hit{ display:flex; align-items:center; gap:8px; width:100%; box-sizing:border-box; text-align:left; background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:12px 14px; font:inherit; cursor:pointer; color:var(--app-ink); } .adm-hit-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; } .admu-prof{ background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; }</style><style id="admin35">#view-admin-dash .tk2-bar-title, #view-admin-announce .tk2-bar-title, #view-admin-ad .tk2-bar-title, #view-admin-logs .tk2-bar-title, #view-admin-feedback .tk2-bar-title, #view-feedback .tk2-bar-title{ flex:1; text-align:center; font-size:15.5px; font-weight:800; color:var(--app-ink); } #view-admin-dash, #view-admin-announce, #view-admin-ad, #view-admin-logs, #view-admin-feedback, #view-feedback{ padding:6px 10px 0; } #view-admin-dash .rev-wrap, #view-admin-announce .rev-wrap, #view-admin-ad .rev-wrap, #view-admin-logs .rev-wrap, #view-admin-feedback .rev-wrap, #view-feedback .rev-wrap{ padding:2px 2px 24px; display:flex; flex-direction:column; gap:16px; } .adm-btn.armed{ background:var(--claret); color:#fff; border-color:var(--claret); } .admd-stats{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .admd-stat{ background:var(--app-card); border:1px solid var(--app-line); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:3px; } .admd-num{ font-size:24px; font-weight:800; color:var(--app-ink); line-height:1.15; } .admd-lab{ font-size:12px; font-weight:700; color:var(--app-sub); } .admd-line{ display:flex; justify-content:space-between; gap:10px; font-size:13.5px; color:var(--app-ink); padding:5px 2px; border-bottom:1px solid var(--app-line); } .admd-line:last-child{ border-bottom:none; } .admd-line b{ font-weight:800; } .adm-input, .adm-textarea, .adm-select{ width:100%; box-sizing:border-box; padding:11px 12px; border:1.5px solid var(--app-line); border-radius:12px; font:inherit; font-size:14px; background:var(--app-card); color:var(--app-ink); } .adm-textarea{ min-height:110px; resize:vertical; line-height:1.6; } .adm-form{ display:flex; flex-direction:column; gap:10px; } .adm-chip{ display:inline-block; font-size:11px; font-weight:800; color:var(--claret); border:1.5px solid var(--claret); border-radius:999px; padding:1px 8px; } .adm-chip.done{ color:var(--app-sub); border-color:var(--app-line); } #announce-banner{ background:var(--claret-soft); border:1px solid var(--claret); border-radius:14px; padding:12px 14px; margin:0 0 10px; display:flex; gap:10px; align-items:flex-start; } #announce-banner[hidden]{ display:none; } .ann-main{ flex:1; min-width:0; } .ann-t{ font-size:14px; font-weight:800; color:var(--app-ink); } .ann-b{ font-size:13px; color:var(--app-ink); line-height:1.65; margin-top:3px; white-space:pre-wrap; } .ann-x{ border:none; background:none; color:var(--app-sub); font-size:18px; font-weight:700; cursor:pointer; padding:0 2px; line-height:1; flex:none; }</style><style id="upd-notice-style">/* master30: アプリ内アップデート告知ダイアログ */
+#upd-ov{ position:fixed; inset:0; z-index:9600; background:rgba(12,8,16,.46); display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
+#upd-ov .upd-card{ background:var(--app-card,#fff); color:var(--app-ink,#1E1915); border-radius:18px; padding:22px 20px 18px; width:100%; max-width:340px; box-sizing:border-box; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.28); }
+#upd-ov .upd-t{ font-size:17px; font-weight:800; }
+#upd-ov .upd-b{ font-size:14px; line-height:1.7; margin:10px 0 18px; }
+#upd-ov .upd-btns{ display:flex; flex-direction:column; gap:10px; }
+#upd-ov .upd-go{ display:block; background:var(--claret,#9B1B30); color:#fff; font-size:15px; font-weight:800; text-decoration:none; border-radius:12px; padding:13px 10px; }
+#upd-ov .upd-later{ display:block; width:100%; box-sizing:border-box; background:none; border:1.5px solid var(--app-line,#DDD9D4); color:var(--app-ink,#1E1915); font:inherit; font-size:14px; font-weight:700; border-radius:12px; padding:12px 10px; cursor:pointer; }
+</style><style id="edit-ov-style">.eov-row{ display:flex; gap:8px; } .eov-row input, .eov-row select{ flex:1; min-width:0; padding:10px; border-radius:10px; border:1.5px solid var(--app-line); font:inherit; font-size:14px; background:var(--app-card,#fff); color:var(--app-ink); } .eov-item{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13px; font-weight:700; color:var(--app-ink); }</style>
 <style id="task-flat-top">#view-task .appbar .abar-btn, #view-task .appbar .friend-add-btn{ background:transparent !important; border-color:transparent !important; box-shadow:none !important; }
 #view-task .appbar .abar-btn, #view-task .appbar .friend-add-btn{ width:38px !important; height:38px !important; min-width:38px !important; min-height:38px !important; padding:0 !important; }
 #view-task .appbar .friend-add-btn svg{ width:28px !important; height:28px !important; }
@@ -4718,6 +4726,31 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             try{ var cache=JSON.parse(localStorage.getItem(cacheKey())||'{}'); Object.keys(cache).forEach(function(k){ if(cache[k] && cache[k].reviews) realByCode[k]=cache[k]; }); }catch(e){}
             function saveCache(){ try{ localStorage.setItem(cacheKey(), JSON.stringify(realByCode)); }catch(e){} }
             var COURSES=[];
+            /* master29: 口コミタブはサーバー取得ベースにする。
+               __fbSetRecentReviews で受けたサーバーの実データ（新着順・
+               上限500件）を ingest し、総件数はサーバーの総数
+               （getCountFromServer）を優先表示する。端末キャッシュは
+               初回表示の高速化だけに使い、件数の根拠はサーバー側に置く。
+               ブロック済み投稿者の除外は従来どおり ingest 側で効く。 */
+            var serverTotal=null;
+            window.__fbSetRecentReviews=function(payload){
+              if (!payload) return;
+              var list=Array.isArray(payload)? payload : payload.list;
+              if (payload && typeof payload.total==='number') serverTotal=payload.total;
+              if (list && list.length) ingest(list);
+              else if (serverTotal!=null){ try { document.getElementById('rev-total-num').textContent=serverTotal; } catch(e){} }
+            };
+            var recentLoadedFor='', recentLastAt=0;
+            function loadRecentReviews(){
+              if (!window.__fbAccount || typeof window.__fbLoadRecentReviews!=='function') return;
+              var uid=window.__fbAccount.uid, now=Date.now();
+              if (recentLoadedFor===uid && now-recentLastAt<60000) return;
+              recentLoadedFor=uid; recentLastAt=now;
+              try { window.__fbLoadRecentReviews(); } catch(e){}
+              /* 自分の履修科目は科目単位でも拾う（clientTs を持たない
+                 古いレビューが一括取得から漏れても表示されるように） */
+              try { myTtCodes().forEach(function(code){ loadCourseReviews(COURSES[ensureCourse(code)]); }); } catch(e){}
+            }
             function realCourse(code, seed){
               var rr=realByCode[code], L=lightMap()[code]||{};
               var votes={}; rr.reviews.forEach(function(r){ if(r.att) votes[r.att]=(votes[r.att]||0)+1; });
@@ -4816,7 +4849,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               fill('rev-rakutan', all.filter(function(i){return r05(avg(COURSES[i],1))>=4;}), false);
               fill('rev-juujitsu', all.filter(function(i){return r05(avg(COURSES[i],0))>=4;}), false);
               fill('rev-ranking', all.slice().sort(function(a,b){ return (avg(COURSES[b],0)+avg(COURSES[b],1))-(avg(COURSES[a],0)+avg(COURSES[a],1)); }), true);
-              document.getElementById('rev-total-num').textContent=COURSES.reduce(function(n,c){return n+c.reviews.length;},0);
+              document.getElementById('rev-total-num').textContent=(serverTotal!=null? serverTotal : COURSES.reduce(function(n,c){return n+c.reviews.length;},0)); /* master29: サーバーの総数を優先（無い場合だけ取得分集計） */
               buildPicker();
               buildFacChips();
               applyFilter();
@@ -5147,7 +5180,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
                   return;
                 }
                 var obj={ code:c.code, teacher:c.teacher, year:(ownFull ? (ownFull.year || 2026) : 2026), term:(ownFull ? (ownFull.term || '') : ''), rakutan:rate.r, juujitsu:rate.j, osusume:0, failRisk:rate.f, testDiff:rate.t, attendance:attVal, grade:gradeVal, tags:tagVals.slice(), line:lineVal, comment:cmt, fac:(ownFull ? (ownFull.fac || '') : ''), nen:(ownFull ? (ownFull.nen || '') : '') };
-                if (window.__fbAccount && typeof window.__fbSaveReview==='function'){ try { window.__fbSaveReview(obj); } catch(e){} }
+                if (window.__fbAccount && typeof window.__fbSaveReview==='function'){ try { var sp29=window.__fbSaveReview(obj); if (sp29 && sp29.then) sp29.then(function(res){ if (res && res.ok===false && typeof showSylToast==='function') showSylToast('口コミの保存に失敗しました。接続が回復したときに自動で送信します。'); }, function(){ if (typeof showSylToast==='function') showSylToast('口コミの保存に失敗しました。接続が回復したときに自動で送信します。'); }); } catch(e){} } /* master29: 保存失敗時は再送キュー入り＋通知 */
                 var store=realByCode[c.code] || (realByCode[c.code]={teacher:c.teacher, reviews:[]});
                 if (ownFull){
                   /* master27: 編集は同じレビューを更新する（新規の local_ を
@@ -5482,15 +5515,15 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
               var uid=(a && a.uid) || '';
               if (uid!==mineUid){
                 mineUid=uid;
-                realByCode={}; loadedCodes={};
+                realByCode={}; loadedCodes={}; serverTotal=null; recentLoadedFor='';
                 try{ var cache2=JSON.parse(localStorage.getItem(cacheKey())||'{}'); Object.keys(cache2).forEach(function(k){ if(cache2[k] && cache2[k].reviews) realByCode[k]=cache2[k]; }); }catch(e){}
                 rebuild(); renderAll();
-                if (uid){ refreshMine(); loadAllListed(); }
+                if (uid){ refreshMine(); loadAllListed(); loadRecentReviews(); }
               }
             }, 1200);
             setTimeout(function(){ clearInterval(ivAcct); }, 90000);
-            document.addEventListener('visibilitychange', function(){ if (!document.hidden) refreshMine(); });
-            document.querySelectorAll('[data-view="view-review"]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ refreshMine(); loadAllListed(); }, 300); }); });
+            document.addEventListener('visibilitychange', function(){ if (!document.hidden){ refreshMine(); loadRecentReviews(); } });
+            document.querySelectorAll('[data-view="view-review"]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ refreshMine(); loadAllListed(); loadRecentReviews(); }, 300); }); });
             document.getElementById('rev-gate-btn').addEventListener('click', goLogin);
             document.getElementById('rev-cta').addEventListener('click', function(){
               buildPicker();
@@ -7052,7 +7085,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             </div>
             <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができます。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
             <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
-            <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master27-d2cddb6e79</div>
+            <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master30-5771746537</div>
             
           </div>
 
@@ -7161,11 +7194,11 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
 
 
     <script>window.__ONDEMAND = {"4DS205":"spring","4DS402A":"spring","4DS601":"autumn","4DS602":"autumn","4DS603":"spring","4DS604":"spring","4DS605":"autumn","4DS606":"spring","4DS607":"spring","4DS608":"spring","4FF20501":"spring","4FF20502":"spring","4FF20503":"spring","4FF20504":"spring","4FF20505":"spring","4FF20506":"spring","4FF20507":"spring","4FF20508":"spring","4FF20509":"spring","4FF20510":"spring","4FF21501":"autumn","4FF21502":"autumn","4FF21503":"autumn","4FF21504":"autumn","4FF21505":"autumn","4FF21506":"autumn","4FF21507":"autumn","4FF21508":"autumn","4FF21509":"autumn","4FF21510":"autumn","4FF352A":"spring","4HS001":"spring","4HS004":"spring","4HS006":"autumn","4HS007":"spring","4HS008":"autumn","4HS023":"autumn","4HS024":"autumn","4NS001":"autumn","4NS004":"spring","4NS008":"spring","4WP001":"autumn","4WP40101":"spring","4WP40102":"spring","4WP40103":"spring","4WP40104":"spring","4WP40106":"spring","4WP40108":"spring","4WP40110":"spring","4WP40112":"spring","4WP40113":"autumn","4WP40114":"autumn","4WP40115":"autumn","4WP40116":"autumn","4WP40118":"autumn","4WP40120":"autumn","4WP40122":"autumn","4WP40124":"autumn","4WP412":"spring","4WP414":"autumn","4WP416":"autumn","4WP418":"autumn","4WP424":"spring","510001A":"autumn","510001B":"autumn","510001C":"autumn","510201B1":"spring","510201B2":"spring","510201C1":"spring","510201C2":"spring","510201C3":"spring","511008":"spring","511101":"spring","514102":"autumn","514212":"spring","514213":"autumn","512001":"spring","512003":"autumn","512006":"spring","512007":"autumn","512010":"spring","512011":"autumn","512012":"spring","512109":"spring","512116":"spring","512202":"autumn","512217":"autumn","512218":"spring","512219":"autumn","512220":"spring","513006":"spring","513007":"autumn","513010":"spring","513011":"autumn","513012":"spring","513014":"spring","513015":"autumn","513106":"spring","513108":"autumn","513110":"spring","513202":"autumn","513206":"autumn","513210":"autumn","521205":"spring","521206":"spring","521214":"spring","521216":"spring","521231":"spring","521503A":"spring","521503B":"spring","521503F":"spring","521503G":"spring","521504A":"autumn","521504B":"autumn","521504F":"autumn","531008":"spring","531103":"spring","531106":"spring","531107":"autumn","531114":"spring","531202":"autumn","531205":"spring","531210":"autumn","531223":"autumn","531230":"spring","531254":"autumn","531260":"autumn","531301B":"spring","531301D":"spring","531302B":"autumn","531302D":"autumn","531303G":"spring","531303H":"spring","531304G":"autumn","531304H":"autumn","541106":"spring","541201":"autumn","541203":"spring","541211":"spring","541212":"autumn","541301D":"spring","541301E":"spring","541302B":"spring","541302C":"spring","541303A":"autumn","541303C":"autumn","541303F":"autumn","541501A":"spring","541501B":"spring","551001":"spring","551104":"autumn","551106":"spring","551201":"spring","551203":"spring","551207":"spring","551208":"autumn","551224":"spring","551227":"autumn","551230":"spring","551231":"autumn","551241":"spring","551247":"autumn","551255":"spring","551258":"spring","551302B":"spring","551302C":"spring","551302G":"spring","551309":"spring","551312":"autumn","461008":"autumn","461203":"autumn","461215":"autumn","MB375":"spring","MB376":"autumn","MB901C":"spring","MV011":"spring","MV168":"集中","MV241":"spring","5WW104":"autumn","211005A":"spring","211006":"spring","211009":"autumn","211010":"spring","211011":"spring","211016":"autumn","211112":"spring","211114":"spring","211117":"spring","211118":"autumn","211123":"spring","211126":"autumn","211201A":"spring","211201B":"spring","211201C":"spring","211204A":"autumn","211210":"autumn","211212":"autumn","211303C":"spring","211304A":"autumn","211304C":"autumn","211313":"spring","211316":"autumn","211327B":"spring","211327E":"spring","211327F":"spring","211328E":"autumn","211328F":"autumn","220001A":"autumn","220001B":"autumn","220001C":"autumn","220004":"autumn","220101A":"spring","220101B":"spring","220101C":"spring","220201B1":"spring","220201B2":"spring","221003":"spring","221102":"spring","222002":"autumn","222003":"autumn","222005":"spring","222006":"autumn","222009":"spring","222010":"autumn","222015":"spring","222016":"autumn","222109":"spring","222110":"autumn","222123":"spring","222124":"autumn","222202":"autumn","222215":"spring","222216":"autumn","222220":"autumn","222251":"autumn","222302F":"autumn","222402F":"autumn","223102":"spring","223106":"autumn","223126":"autumn","223207":"spring","223208":"autumn","223301B":"spring","223301E":"spring","223302B":"autumn","223302E":"autumn","223401B":"spring","223401E":"spring","230001A":"spring","230301H":"autumn","231206":"spring","231208":"spring","231223":"spring","231237":"spring","231238":"autumn","231241":"spring","231245":"spring","231247":"spring","231248":"autumn","231250":"autumn","231302A":"spring","231302B":"spring","231302F":"spring","231303A":"autumn","231303B":"autumn","231303F":"autumn","231403C":"spring","231403K":"spring","231404C":"autumn","231404K":"autumn","231405C":"spring","231405K":"spring","231406C":"autumn","231406K":"autumn","232103":"autumn","232104":"spring","232105":"autumn","232107":"spring","232108":"autumn","232201":"spring","232206":"autumn","232223":"autumn","232301A":"spring","232403B":"spring","232403D":"spring","232404B":"autumn","232405B":"spring","232406B":"autumn","233103":"spring","233223":"autumn","233302C":"spring","233401E":"spring","233403A":"spring","233403E":"spring","233405A":"spring","233405E":"spring","234206":"autumn","234212":"autumn","234302A":"spring","234302B":"spring","234303A":"autumn","234303B":"autumn","234404A":"spring","234404B":"spring","234409C":"spring","234409E":"spring","234410C":"autumn","234410E":"autumn","234411E":"spring","234412E":"autumn","240001":"spring","241105":"autumn","241106":"spring","241201":"autumn","241203":"spring","241212":"spring","241213":"autumn","241225":"spring","241301D":"spring","241301E":"spring","241302B":"spring","241302C":"spring","241303A":"autumn","241303C":"autumn","241303F":"autumn","241401B":"spring","241404":"autumn","241505":"spring","241508":"spring","241509H":"autumn","341405":"autumn","341502A":"spring","341502B":"spring","242002":"autumn","242101":"spring","242103":"spring","242205":"spring","242206":"spring","242209":"autumn","242211":"autumn","242215":"spring","242223":"spring","242230":"spring","242236":"spring","242241":"autumn","242244":"autumn","242247":"spring","242248":"autumn","242302B":"spring","242302C":"spring","242302F":"spring","242306":"autumn","242307":"autumn","242401A":"spring","242401E":"spring","242402E":"autumn","242403E":"spring","242404E":"autumn","242501":"autumn","2SK103":"spring","2SK301":"autumn","2SK411":"spring","2SK421":"spring","2SK512":"autumn","2SK518":"spring","2SK60101":"spring","2SK60102":"spring","2SK60103":"spring","2SK60104":"spring","2SK60106":"spring","2SK60108":"spring","2SK60110":"spring","2SK60112":"spring","2SK60213":"autumn","2SK60214":"autumn","2SK60215":"autumn","2SK60216":"autumn","2SK60218":"autumn","2SK60220":"autumn","2SK60222":"autumn","2SK60224":"autumn","2SK612":"spring","2SK615":"autumn","2SK617":"autumn","2SK622":"autumn","2SK628":"spring","2SK701":"spring","2SK704":"spring","2SK706":"autumn","2SK707":"spring","2SK708":"autumn","2SK723":"autumn","2SK724":"autumn","2SK731":"autumn","2SK734":"spring","2SK738":"spring","2CC001":"autumn","2CC301C":"spring","2CC301D":"spring","2CC301E":"autumn","2CC301F":"autumn","2CC301G":"autumn","2CC301H":"autumn","2CC302":"autumn","2CC401":"autumn","2CC402":"autumn","2CC403":"spring","2CC404":"spring","2CC405":"autumn","2CC406":"spring","2CC407":"spring","2CC408":"spring","2FF20501":"autumn","2FF254A":"spring","2FF25501":"spring","2FF25502":"spring","2FF25503":"spring","2FF25504":"spring","2FF25505":"spring","2FF25506":"spring","2FF25507":"spring","2FF25508":"spring","2FF25509":"spring","2FF25510":"spring","2FF25601":"autumn","2FF25602":"autumn","2FF25603":"autumn","2FF25604":"autumn","2FF25605":"autumn","2FF25606":"autumn","2FF25607":"autumn","2FF25608":"autumn","2FF25609":"autumn","2FF25610":"autumn","2JJ210":"autumn","250901":"spring","251501":"autumn","251504A":"spring","251508":"spring","251514":"spring","252501":"autumn","252504A":"spring","252506":"autumn","252508":"spring","252514":"spring","252804B":"autumn","241405":"autumn","241502A":"spring","241502B":"spring"};</script>
-<!-- 起動高速化（2026-12-09 実機監査）：Sortable は元は <head> で
-     パースを止めていた。tt-snap-boot より後・本体スクリプトより前の
-     この位置なら、回線が遅くてもスプラッシュとスナップショットが
-     先に描け、本体からの利用順序も変わらない。 -->
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<!-- master28: Sortable は同期読み込みしない。tt-snap-boot の後でも
+     同期タグは本体スクリプトのパースをブロックしていた（CDN を
+     2500ms 遅延させると firstRender が 839ms→2878ms になることを
+     実ブラウザで計測）。並び替えが必要になった時点で
+     __ensureSortable が __loadScriptOnce で非同期に読み込む。 -->
 <script>
 /* 起動構造化（2026-12-10 step2）：遅延スクリプトの共通ローダー。
    src ごとに Promise を1つだけ持ち、失敗時はキャッシュを消して
@@ -7183,6 +7216,14 @@ window.__loadScriptOnce = function(src){
   });
   cache[src] = p;
   return p;
+};
+/* master28: SortableJS の遅延ローダー。並び替え（ドロワー／タブ順）の
+   初期化時に未ロードなら非同期で読み込み、完了後に初期化し直す。
+   起動のパースは一切ブロックしない。 */
+window.__ensureSortable = function(cb){
+  if (window.Sortable){ if (cb) cb(); return; }
+  window.__loadScriptOnce("https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js").then(
+    function(){ if (cb) cb(); }, function(){});
 };
 </script>
     <script>
@@ -7257,9 +7298,10 @@ window.__loadScriptOnce = function(src){
           var __bsKey = "mikata-fullstate-v1";
           try { var __bootUid = localStorage.getItem("mikata-auth-uid-v1"); if (__bootUid) __bsKey += "::" + __bootUid; } catch (e) {}
           var __bs = JSON.parse(localStorage.getItem(__bsKey) || "null");
-          if (!(__bs && __bs.placedRecs) && __bsKey !== "mikata-fullstate-v1") {
-            try { __bs = JSON.parse(localStorage.getItem("mikata-fullstate-v1") || "null"); } catch (e) {}
-          }
+          /* master28: uid マーカーがあるのにアカウント側に placedRecs が
+             無い場合でもゲスト側へは倒さない（ゲストの配置レコードで
+             初回描画の科目プールを作らないため。従来はフォールバックで
+             ゲスト側の placedRecs を読んでいた） */
           if (__bs && __bs.placedRecs){
             __placedRecs = __bs.placedRecs;
             Object.keys(__bs.placedRecs).forEach(function(k){
@@ -7506,7 +7548,7 @@ window.__loadScriptOnce = function(src){
         });
         c.plan = expanded;
       });
-      var IN_TT = []; try { var __savedInTt = JSON.parse(localStorage.getItem("mikata-intt-v1") || "null"); if (Array.isArray(__savedInTt)) IN_TT = __savedInTt; } catch (e) {} function saveInTt(){ try { localStorage.setItem(window.__fsUid ? "mikata-intt-v1::" + window.__fsUid : "mikata-intt-v1", JSON.stringify(IN_TT)); } catch (e) {} }
+      var IN_TT = []; try { var __bootUidI = null; try { __bootUidI = localStorage.getItem("mikata-auth-uid-v1") || null; } catch (e) {} var __savedInTt = JSON.parse(localStorage.getItem(__bootUidI ? "mikata-intt-v1::" + __bootUidI : "mikata-intt-v1") || "null"); if (Array.isArray(__savedInTt)) IN_TT = __savedInTt; } catch (e) {} /* master28: uid マーカーがあればアカウント別キーを先に読む（ゲストの intt で初期配置を作らない） */ function saveInTt(){ try { localStorage.setItem(window.__fsUid ? "mikata-intt-v1::" + window.__fsUid : "mikata-intt-v1", JSON.stringify(IN_TT)); } catch (e) {} }
       var TT_TERM = "autumn"; /* timetable semester: "spring" | "autumn" | null (no data) */
       var PLACED = {}; /* placed slot entries: key = code|day|period */
       var lastEntry = {}; /* last detail entry shown per code */
@@ -16712,7 +16754,9 @@ function __splitGrading(rows){
         layoutTabPill();
       }
       function initDrawerSortable(el, after){
-        if (!el || !window.Sortable) return;
+        if (!el) return;
+        /* master28: Sortable 未ロードなら読み込んでから初期化し直す */
+        if (!window.Sortable){ window.__ensureSortable(function(){ initDrawerSortable(el, after); }); return; }
         window.Sortable.create(el, {
           animation: 180,
           delay: 200,
@@ -16759,7 +16803,8 @@ function __splitGrading(rows){
         });
         syncTabbarToDrawer(drawerNavMain);
       }
-      if (tabOrderList && window.Sortable){
+      function initTabOrderSortable(){
+        if (!tabOrderList || !window.Sortable) return;
         window.Sortable.create(tabOrderList, {
           animation: 180,
           delay: 200,
@@ -16777,6 +16822,9 @@ function __splitGrading(rows){
           }
         });
       }
+      /* master28: Sortable 未ロードなら読み込んでから初期化する */
+      if (tabOrderList && !window.Sortable) window.__ensureSortable(initTabOrderSortable);
+      else initTabOrderSortable();
       /* swipe: left edge -> open, left swipe (while open) -> close; the panel follows the finger */
       var swStartX = 0, swStartY = 0, swMode = null, swPos = 0;
       function drawerW(){ return drawerEl.offsetWidth || 300; }
@@ -17048,8 +17096,17 @@ function __splitGrading(rows){
          "mikata-fullstate-v1::<uid>"、未ログイン（ゲスト）は従来キーを
          使う。__fsUid は window.__fsUid にも写し、saveInTt
          （mikata-intt-v1 の保存先）と切り替え役の __fsSetAccount が使う。 */
+      /* master28: 起動時のアカウント先行解決。前回ログイン時に連携側が
+         控えた uid マーカー（mikata-auth-uid-v1）があれば、初回復元から
+         そのアカウントのキーを読む。従来は __fsUid=null のままゲスト
+         キーで初回復元・初回描画し、認証確定後にアカウント側へ切り替
+         わっていた（ゲストのまばらな時間割が先に出るフリップの真因。
+         実ブラウザ・非対称シードで再現確認済み）。ログアウト確定時は
+         連携側が __fsSetAccount(null) とマーカー消去を行うため、
+         ゲスト表示へはそちらで切り替わる。 */
       var __fsUid = null;
-      window.__fsUid = null;
+      try { __fsUid = localStorage.getItem("mikata-auth-uid-v1") || null; } catch (e) { __fsUid = null; }
+      window.__fsUid = __fsUid;
       function __fsKey(){ return __fsUid ? __LS_KEY + "::" + __fsUid : __LS_KEY; }
       var __defOv = {};
       var __currentOv = {}; /* 直近に復元した ov（light 到着時の再適用用） */
@@ -17275,13 +17332,44 @@ function __splitGrading(rows){
         }
         if (course) rerenderCreviewSection(course);
       }
+      /* master29: 端末だけにある自分のレビューの再送（バックフィル）。
+         サーバーの自分のレビュー一覧と突き合わせ、サーバーに無い分だけ
+         crevSyncToFirestore で上げる（ドキュメント ID が決定的なので
+         冪等）。削除の墓標がある分と、内容が空の下書きは送らない。
+         同一セッション内では同じキーを二度送らない。 */
+      var crevBackfilledKeys = {};
+      function crevBackfillMine(serverList){
+        if (!crevMyUid() || typeof window.__fbSaveReview !== "function") return;
+        var onServer = {};
+        (serverList || []).forEach(function(r){ if (r) onServer[crevKey(r.code, r.teacher) + "|" + r.year] = true; });
+        myReviews.slice().forEach(function(r){
+          if (!r || !r.code) return;
+          var k = crevKey(r.code, r.teacher) + "|" + r.year;
+          if (onServer[k] || crevDeletedKeys[k] || crevBackfilledKeys[k]) return;
+          if (!(r.rakutan || r.juujitsu || r.line || r.comment)) return;
+          crevBackfilledKeys[k] = true;
+          crevSyncToFirestore(r);
+        });
+      }
       window.__fbSetMyReviews = function(list){
         if (!list){ crevRemoteMine = []; var sh0 = document.getElementById("sheet-creview-mine"); if (sh0 && sh0.classList.contains("on")) renderCrevMine(); if (typeof syncCrevMineCount === "function") syncCrevMineCount(); return; }
         crevRemoteMine = list.filter(function(r){ return !crevDeletedKeys[crevKey(r.code, r.teacher) + "|" + r.year]; });
+        /* master29: 端末だけにある自分のレビューをサーバーへ再送する */
+        crevBackfillMine(list);
         var sheet = document.getElementById("sheet-creview-mine");
         if (sheet && sheet.classList.contains("on")) renderCrevMine();
         if (typeof syncCrevMineCount === "function") syncCrevMineCount();
       };
+      /* master29: 口コミの保存失敗を利用者に知らせる（30秒に1回まで）。
+         失敗した分はブリッジ側の再送キューに残り、ログイン後の
+         読み込みで自動送信される。 */
+      var crevSaveFailNotifiedAt = 0;
+      function crevNotifySaveFailed(){
+        var now = Date.now();
+        if (now - crevSaveFailNotifiedAt < 30000) return;
+        crevSaveFailNotifiedAt = now;
+        if (typeof showSylToast === "function") showSylToast("口コミの保存に失敗しました。接続が回復したときに自動で送信します。");
+      }
       function crevSyncToFirestore(r){
         if (!r || !crevMyUid() || typeof window.__fbSaveReview !== "function") return;
         /* master27: 同じ科目・年度を再投稿したら削除の印を消す */
@@ -17294,7 +17382,11 @@ function __splitGrading(rows){
             grade: r.grade || "", tags: (r.tags || []).slice(), line: r.line || "", comment: r.comment || "",
             fac: r.fac || "", nen: r.nen || ""
           });
-          if (p && p.catch) p.catch(function(){});
+          /* master29: 保存失敗を黙って握り潰さない。ブリッジ側は失敗時に
+             再送キューへ積むので、ここでは利用者に「接続が回復したときに
+             自動で送信される」ことを知らせる。 */
+          if (p && p.then) p.then(function(res){ if (res && res.ok === false) crevNotifySaveFailed(); }, function(){ crevNotifySaveFailed(); });
+          else if (p && p.catch) p.catch(function(){});
         } catch (e) {}
         delete crevRemoteTs[crevKey(r.code, r.teacher)];
       }
@@ -18777,6 +18869,57 @@ function __splitGrading(rows){
           (a.body ? '<div class="ann-b">' + esc(a.body) + '</div>' : '') + '</div>' +
           '<button type="button" class="ann-x" data-ann-close aria-label="お知らせを閉じる">×</button>';
         box.hidden = false;
+      }
+      /* ----- アプリ内アップデート告知（master30） -----
+         起動時（ログイン確定後）にサーバー側の最新版情報
+         （Firestore announce/appVersion の latest / min）と自分の
+         数値版数を比べ、新しい版があればダイアログを出す。
+         自分の版数が min 未満なら「後で」を出さない強制モード。
+         「後で」を押した版は 24 時間再表示しない。サーバー情報が
+         読めない・自分の版数以上でない場合は何も出さない（起動を
+         妨げない）。自分の数値版数はパッケージ（master番号）
+         ごとに単調増加させる。 */
+      window.__APP_VER_NUM = 30;
+      var UPD_STORE_URL = "https://apps.apple.com/app/id6847265705";
+      var UPD_SNOOZE_KEY = "mikata-upd-snooze-v1";
+      var updShownThisLaunch = false;
+      window.__fbSetAppVersion = function(info){
+        try {
+          if (!info || typeof info.latest !== "number") return;
+          var mine = window.__APP_VER_NUM || 0;
+          var latest = info.latest;
+          var min = (typeof info.min === "number") ? info.min : 0;
+          if (!(latest > mine)) return;
+          if (updShownThisLaunch) return;
+          var forced = mine < min;
+          if (!forced) {
+            var s = null;
+            try { s = JSON.parse(localStorage.getItem(UPD_SNOOZE_KEY) || "null"); } catch (e) {}
+            if (s && s.ver === latest && (Date.now() - (s.ts || 0)) < 24 * 3600 * 1000) return;
+          }
+          updShownThisLaunch = true;
+          setTimeout(function(){ showUpdDialog(latest, forced); }, 800);
+        } catch (e) { /* 告知の失敗で本体を止めない */ }
+      };
+      function showUpdDialog(latest, forced){
+        if (document.getElementById("upd-ov")) return;
+        var ov = document.createElement("div");
+        ov.id = "upd-ov";
+        ov.innerHTML = '<div class="upd-card" role="dialog" aria-modal="true" aria-labelledby="upd-title">' +
+          '<div class="upd-t" id="upd-title">アップデートのお知らせ</div>' +
+          '<p class="upd-b">新しいバージョンがあります。より快適に使うために、アップデートをお願いします。</p>' +
+          '<div class="upd-btns">' +
+          '<a class="upd-go" href="' + UPD_STORE_URL + '" target="_blank" rel="noopener">アップデートする</a>' +
+          (forced ? '' : '<button type="button" class="upd-later" id="upd-later">後で</button>') +
+          '</div></div>';
+        document.body.appendChild(ov);
+        if (!forced) {
+          var later = document.getElementById("upd-later");
+          if (later) later.addEventListener("click", function(){
+            try { localStorage.setItem(UPD_SNOOZE_KEY, JSON.stringify({ ver: latest, ts: Date.now() })); } catch (e) {}
+            if (ov.parentNode) ov.parentNode.removeChild(ov);
+          });
+        }
       }
       var admaState = { denied: false, msg: "" };
       var adadState = { denied: false, msg: "" };
@@ -21562,6 +21705,15 @@ html, body{ overflow-x:hidden !important; }
           let x = (t || "").replace(/[Ａ-Ｚａ-ｚ０-９]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
           x = x.replace(/[Ⅰ-Ⅹ]/g, (ch) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][ch.charCodeAt(0) - 0x2160]);
           x = x.replace(/\s+/g, "");
+          if (!isTitle) {
+            /* master29: 教員名の表記ゆれ対策。カタログ表記と一致しない
+               「（兼任）」等の括弧書き注記があると、正規化しても一致せず、
+               サーバーにあるレビューが黙って落ちていた（監査 m29 で
+               実測）。注記は担当者の属性であって同一性ではないので、
+               教員照合（isTitle=false）でのみ括弧書きを照合から外す。
+               タイトル照合（isTitle=true）は従来どおり。 */
+            x = x.replace(/[\(（][^\)）]*[\)）]/g, "");
+          }
           if (isTitle) {
             x = x.replace(/\*+$/, "");
             let re = "";
@@ -21611,36 +21763,82 @@ html, body{ overflow-x:hidden !important; }
           }
         };
 
-        /* 自分のレビューを保存（upsert）する。保存後にその科目を読み直す。 */
+        /* master29: 保存ペイロードの共通形（保存・再送で同一に使う） */
+        const revPayload = (acct, r) => ({
+          courseCode: r.code,
+          teacher: r.teacher || "",
+          year: r.year || 0,
+          term: r.term || "",
+          rakutan: r.rakutan || 0,
+          juujitsu: r.juujitsu || 0,
+          osusume: r.osusume || 0,
+          failRisk: r.failRisk || 0,
+          testDiff: r.testDiff || 0,
+          attendance: r.attendance || "",
+          grade: r.grade || "",
+          tags: Array.isArray(r.tags) ? r.tags : [],
+          line: r.line || "",
+          comment: r.comment || "",
+          fac: r.fac || "",
+          nen: r.nen || "",
+          uid: acct.uid,
+          username: acct.username || "",
+          clientTs: Date.now(),
+          createdAt: serverTimestamp()
+        });
+
+        /* master29: 保存失敗時の再送キュー（アウトボックス）。
+           従来は保存失敗が console.warn だけで握り潰され、端末だけに
+           残ったレビューが二度とサーバーへ上がらなかった（監査 m29）。
+           失敗したペイロードを localStorage に積み、ログイン後の
+           読み込み経路で同一ドキュメント ID のまま冪等に再送する。 */
+        const REV_OUTBOX_KEY = "mikata-rev-outbox-v1";
+        const revOutboxRead = () => {
+          try { const a = JSON.parse(localStorage.getItem(REV_OUTBOX_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+          catch (e) { return []; }
+        };
+        const revOutboxWrite = (a) => { try { localStorage.setItem(REV_OUTBOX_KEY, JSON.stringify(a)); } catch (e) {} };
+        const revOutboxAdd = (uid, r) => {
+          const id = revDocId(uid, r);
+          const a = revOutboxRead().filter((e) => e.id !== id);
+          a.push({ id: id, uid: uid, r: {
+            code: r.code, teacher: r.teacher || "", year: r.year || 0, term: r.term || "",
+            rakutan: r.rakutan || 0, juujitsu: r.juujitsu || 0, osusume: r.osusume || 0,
+            failRisk: r.failRisk || 0, testDiff: r.testDiff || 0, attendance: r.attendance || "",
+            grade: r.grade || "", tags: Array.isArray(r.tags) ? r.tags : [], line: r.line || "",
+            comment: r.comment || "", fac: r.fac || "", nen: r.nen || ""
+          }, ts: Date.now() });
+          revOutboxWrite(a);
+        };
+        const revOutboxRemove = (id) => { revOutboxWrite(revOutboxRead().filter((e) => e.id !== id)); };
+        window.__fbFlushReviewOutbox = async () => {
+          const acct = window.__fbAccount;
+          if (!acct) return;
+          const mine = revOutboxRead().filter((e) => e.uid === acct.uid);
+          for (const e of mine) {
+            try {
+              await setDoc(doc(db, "reviews", e.id), revPayload(acct, e.r), { merge: true });
+              revOutboxRemove(e.id);
+              window.__fbLoadReviews(e.r.code, e.r.teacher);
+            } catch (err) { /* 失敗した分はキューに残し、次回の読み込み時に再試行する */ }
+          }
+        };
+
+        /* 自分のレビューを保存（upsert）する。保存後にその科目を読み直す。
+           master29: 結果 { ok } を返す。失敗時は再送キューへ積み、
+           本体側が利用者へ知らせる（黙って消えない）。 */
         window.__fbSaveReview = async (r) => {
           const acct = window.__fbAccount;
-          if (!acct || !r || !r.code) return;
+          if (!acct || !r || !r.code) return { ok: false, reason: "no-account-or-code" };
           try {
-            await setDoc(doc(db, "reviews", revDocId(acct.uid, r)), {
-              courseCode: r.code,
-              teacher: r.teacher || "",
-              year: r.year || 0,
-              term: r.term || "",
-              rakutan: r.rakutan || 0,
-              juujitsu: r.juujitsu || 0,
-              osusume: r.osusume || 0,
-              failRisk: r.failRisk || 0,
-              testDiff: r.testDiff || 0,
-              attendance: r.attendance || "",
-              grade: r.grade || "",
-              tags: Array.isArray(r.tags) ? r.tags : [],
-              line: r.line || "",
-              comment: r.comment || "",
-              fac: r.fac || "",
-              nen: r.nen || "",
-              uid: acct.uid,
-              username: acct.username || "",
-              clientTs: Date.now(),
-              createdAt: serverTimestamp()
-            }, { merge: true });
+            await setDoc(doc(db, "reviews", revDocId(acct.uid, r)), revPayload(acct, r), { merge: true });
+            revOutboxRemove(revDocId(acct.uid, r));
             window.__fbLoadReviews(r.code, r.teacher);
+            return { ok: true };
           } catch (e) {
-            console.warn("レビューの保存に失敗しました", e);
+            console.warn("レビューの保存に失敗しました（再送キューに保存）", e);
+            revOutboxAdd(acct.uid, r);
+            return { ok: false, reason: "save-failed" };
           }
         };
 
@@ -21661,6 +21859,8 @@ html, body{ overflow-x:hidden !important; }
         window.__fbLoadMyReviews = async () => {
           const acct = window.__fbAccount;
           if (!acct) return;
+          /* master29: ログイン後の読み込み経路で、保存失敗の再送キューを先に流す */
+          try { await window.__fbFlushReviewOutbox(); } catch (e) {}
           try {
             const snap = await getDocs(query(collection(db, "reviews"), where("uid", "==", acct.uid), limit(100)));
             const list = [];
@@ -21674,6 +21874,43 @@ html, body{ overflow-x:hidden !important; }
           }
         };
 
+
+        /* ---------- 口コミタブ用の一括取得（master29） ----------
+           従来、口コミタブの件数・一覧は「そのアカウントが読み込んだ
+           科目だけ」を溜める端末キャッシュだけで構成され、総件数が
+           アカウントごとにバラバラだった（監査 verify/m29 で確定）。
+           master29 ではタブ表示時にサーバーから新着順（clientTs 降順）
+           に上限 500 件を取得し、本体側 __fbSetRecentReviews へ渡して
+           件数・一覧・科目別集計の根拠をサーバー側に置く。総件数は
+           getCountFromServer で数える（失敗時は total=null とし、本体は
+           取得分からの集計にフォールバックする）。clientTs を持たない
+           古いドキュメントは orderBy から漏れるが、科目単位の
+           __fbLoadReviews（orderBy なし）が別途拾う。
+           取得前に保存失敗の再送キューも流す。 */
+        window.__fbLoadRecentReviews = async () => {
+          const done = (payload) => {
+            if (typeof window.__fbSetRecentReviews === "function") {
+              try { window.__fbSetRecentReviews(payload); } catch (e) { /* 本体側の失敗を伝播させない */ }
+            }
+          };
+          if (!window.__fbAccount) { done(null); return; }
+          try { await window.__fbFlushReviewOutbox(); } catch (e) {}
+          let total = null;
+          try {
+            const cnt = await getCountFromServer(collection(db, "reviews"));
+            total = cnt.data().count;
+          } catch (e) { total = null; }
+          try {
+            const snap = await getDocs(query(collection(db, "reviews"), orderBy("clientTs", "desc"), limit(500)));
+            const list = [];
+            snap.forEach((d) => list.push(revMap(d)));
+            list.sort((a, b) => b.ts - a.ts);
+            done({ list: list, total: total });
+          } catch (e) {
+            console.warn("口コミの一括取得に失敗しました", e);
+            done(null);
+          }
+        };
 
         /* ---------- 口コミ管理（第21弾） ----------
            管理者（users/{uid} の role == "admin"）向けの読み込みと削除。
@@ -22348,6 +22585,26 @@ html, body{ overflow-x:hidden !important; }
         };
         window.__fbLoadAnnounce = loadAnnounceNow;
 
+        /* master30: アプリ内アップデート告知の版数情報。
+           announce/appVersion の { latest, min } を読み、本体側
+           __fbSetAppVersion へ渡す。ドキュメントが無い・読み込みに
+           失敗した場合は何も渡さない（本体はダイアログを出さない）。
+           書き込みは管理者のみ（ルール announce/{docId}）。 */
+        const loadAppVersionNow = async () => {
+          let data = null;
+          try {
+            const snap = await getDoc(doc(db, "announce", "appVersion"));
+            if (snap.exists()) {
+              const v = snap.data() || {};
+              data = { latest: (typeof v.latest === "number") ? v.latest : null, min: (typeof v.min === "number") ? v.min : 0 };
+            }
+          } catch (e) { /* 版数情報の読み込み失敗は無音 */ }
+          if (data && typeof window.__fbSetAppVersion === "function") {
+            try { window.__fbSetAppVersion(data); } catch (e) { /* 本体側の失敗を伝播させない */ }
+          }
+        };
+        window.__fbLoadAppVersion = loadAppVersionNow;
+
         window.__fbPublishAnnounce = async (a) => {
           const acct = window.__fbAccount;
           if (!acct || !a) return { ok: false, reason: "error" };
@@ -22771,6 +23028,8 @@ if (window.__ugcBlock) window.__ugcBlock.syncFromServer();
           try { await loadAnnounceNow(); } catch (e) { /* お知らせの読み込み失敗を連携側に伝播させない */ }
           /* 第37弾：お知らせ履歴も読み込んで一覧・未読バッジへ渡す（失敗は無音） */
           try { await loadAnnounceListNow(); } catch (e) { /* お知らせ履歴の読み込み失敗を連携側に伝播させない */ }
+          /* master30: アップデート告知の版数情報を読み込んで本体へ渡す（失敗は無音） */
+          try { await loadAppVersionNow(); } catch (e) { /* 版数情報の読み込み失敗を連携側に伝播させない */ }
           /* プッシュ通知は完全廃止 (master10): ログイン時の
              トークン登録は行わない */
         });

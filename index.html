@@ -7097,7 +7097,7 @@ html.app-standalone body{ overscroll-behavior:none; -webkit-touch-callout:none; 
             </div>
             <p style="margin:18px 8px 0;font-size:12px;line-height:1.7;color:#8a8a95;text-align:center">本アプリは、時間割・出欠・課題の管理と科目情報の閲覧ができます。履修登録など正式な手続きは大学の公式システムで行ってください。</p>
             <div style="text-align:center;padding:20px 0 8px;font-size:12px;color:#8a8a95"><a href="terms.html" style="color:#8a8a95;text-decoration:none">利用規約</a><span style="margin:0 10px;color:#c9c9d1">|</span><a href="privacy.html" style="color:#8a8a95;text-decoration:none">プライバシーポリシー</a></div>
-            <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master33-fabb5b96d4</div>
+            <div id="web-build-stamp" style="text-align:center;padding:0 0 16px;font-size:11px;color:#b9b9c2">Web master34-3c02714792</div>
             
           </div>
 
@@ -7280,17 +7280,40 @@ window.__ensureSortable = function(cb){
       var DAYS = ["月","火","水","木","金","土"];
       /* 今日は実時計（端末の日時）で判定する。月–土は 0–5、日曜は -1（今日なし） */
       var TODAY_IDX = (function(){ var d = new Date().getDay(); return (d >= 1 && d <= 6) ? d - 1 : -1; })();
-      /* 今週の週数：その学期の授業開始日（公式学年暦）を第1週の起点として、7日ごとに数える（開始曜日が週途中でも各曜日の第N回と一致する） */
+      /* 今週の週数（master34）: 暦の週ではなく「授業の週」で数える。
+         学期開始日から7日ごとの区切り（meetingDate の週の切り方と同じ）
+         の中に、授業日（月〜土で NO_CLASS_DATES に無い日）が1日でも
+         あれば、その区切りを授業の週として数える。休業が週の途中から
+         始まる週（例：冬期休暇は水曜からだが月・火は授業）は数え、
+         丸ごと休みの週は数えない */
       var TERM_STARTS = { spring:"2026-04-08", autumn:"2026-09-18" }; /* TWCU 2026年度学年暦（公式）: 前期授業開始4/8・後期授業開始9/18 */
+      function weekHasClassDay(base, w){
+        for (var i = 0; i < 7; i++){
+          var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + (w - 1) * 7 + i);
+          var dow = d.getDay();
+          if (dow >= 1 && dow <= 6 && isClassDay(d)) return true;
+        }
+        return false;
+      }
+      /* date を含む区切りが、その学期の何番目の「授業の週」かを返す。
+         date の区切り自体が丸ごと休みなら、その直前までの授業週の数を
+         返す（休み中も最後の授業週を指す）。学期開始前は 0 */
+      function classWeekOrdinal(term, date){
+        var s = TERM_STARTS[term] || TERM_STARTS[TT_TERM];
+        if (!s) return -1;
+        var base = parseDateStr(s); if (!base) return -1;
+        var dd = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        var calW = Math.floor(Math.round((dd - base) / 86400000) / 7) + 1;
+        if (calW < 1) return 0;
+        var n = 0;
+        for (var w = 1; w <= calW; w++){ if (weekHasClassDay(base, w)) n++; }
+        return n;
+      }
       function curWeekFor(term){
         var s = TERM_STARTS[term] || TERM_STARTS[TT_TERM];
         if (!s) return 8;
-        var p = s.split("-");
-        var st = new Date(+p[0], +p[1] - 1, +p[2]);
-        var nw = new Date();
-        var td = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate());
-        var w = Math.floor(Math.round((td - st) / 86400000) / 7) + 1;
-        return w < 1 ? 1 : w;
+        var n = classWeekOrdinal(term, new Date());
+        return n < 1 ? 1 : n;
       }
       var CUR_WEEK = 8; /* 旧互換のための残置。実際の週判定は curWeekFor(c.term) */
 
@@ -7652,9 +7675,15 @@ window.__ensureSortable = function(cb){
          含む: 創立記念日4/30、補講日7/24・7/27・1/19〜21、試験7/28〜8/3・
          1/25〜29、夏期休暇8/4〜9/17、大学祭前後休講11/13・11/16、
          冬期休暇12/23〜1/3、共通テスト前日休講1/15。
+         master34: 大学祭当日 2026-11-14（土）も含む。公式学年暦の
+         大学祭日で、カレンダー分類（CAL_SPECIAL）では従来から休み
+         扱いだったが、この表に無く土曜科目の開催日計算と食い違って
+         いたため揃えた（2026-12-29 公式「履修の手引」と突き合わせ）。
+         同じ突き合わせで、後期授業終了日 2027-01-22 は授業日
+         （前期の終了日 7/23 と同様）なので、この表から外した。
          部分休講（12/15の3〜5限補講、12/22の2限休講）は全学休講ではない
          ため入れない。大学院は日程が一部異なる（学部版を正とする）。 */
-      var NO_CLASS_DATES = {"2026-04-30":1,"2026-11-13":1,"2026-11-16":1,"2027-01-15":1,"2026-07-24":1,"2026-07-25":1,"2026-07-26":1,"2026-07-27":1,"2026-07-28":1,"2026-07-29":1,"2026-07-30":1,"2026-07-31":1,"2026-08-01":1,"2026-08-02":1,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-06":1,"2026-08-07":1,"2026-08-08":1,"2026-08-09":1,"2026-08-10":1,"2026-08-11":1,"2026-08-12":1,"2026-08-13":1,"2026-08-14":1,"2026-08-15":1,"2026-08-16":1,"2026-08-17":1,"2026-08-18":1,"2026-08-19":1,"2026-08-20":1,"2026-08-21":1,"2026-08-22":1,"2026-08-23":1,"2026-08-24":1,"2026-08-25":1,"2026-08-26":1,"2026-08-27":1,"2026-08-28":1,"2026-08-29":1,"2026-08-30":1,"2026-08-31":1,"2026-09-01":1,"2026-09-02":1,"2026-09-03":1,"2026-09-04":1,"2026-09-05":1,"2026-09-06":1,"2026-09-07":1,"2026-09-08":1,"2026-09-09":1,"2026-09-10":1,"2026-09-11":1,"2026-09-12":1,"2026-09-13":1,"2026-09-14":1,"2026-09-15":1,"2026-09-16":1,"2026-09-17":1,"2026-12-23":1,"2026-12-24":1,"2026-12-25":1,"2026-12-26":1,"2026-12-27":1,"2026-12-28":1,"2026-12-29":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-19":1,"2027-01-20":1,"2027-01-21":1,"2027-01-22":1,"2027-01-23":1,"2027-01-24":1,"2027-01-25":1,"2027-01-26":1,"2027-01-27":1,"2027-01-28":1,"2027-01-29":1};
+      var NO_CLASS_DATES = {"2026-04-30":1,"2026-11-13":1,"2026-11-14":1,"2026-11-16":1,"2027-01-15":1,"2026-07-24":1,"2026-07-25":1,"2026-07-26":1,"2026-07-27":1,"2026-07-28":1,"2026-07-29":1,"2026-07-30":1,"2026-07-31":1,"2026-08-01":1,"2026-08-02":1,"2026-08-03":1,"2026-08-04":1,"2026-08-05":1,"2026-08-06":1,"2026-08-07":1,"2026-08-08":1,"2026-08-09":1,"2026-08-10":1,"2026-08-11":1,"2026-08-12":1,"2026-08-13":1,"2026-08-14":1,"2026-08-15":1,"2026-08-16":1,"2026-08-17":1,"2026-08-18":1,"2026-08-19":1,"2026-08-20":1,"2026-08-21":1,"2026-08-22":1,"2026-08-23":1,"2026-08-24":1,"2026-08-25":1,"2026-08-26":1,"2026-08-27":1,"2026-08-28":1,"2026-08-29":1,"2026-08-30":1,"2026-08-31":1,"2026-09-01":1,"2026-09-02":1,"2026-09-03":1,"2026-09-04":1,"2026-09-05":1,"2026-09-06":1,"2026-09-07":1,"2026-09-08":1,"2026-09-09":1,"2026-09-10":1,"2026-09-11":1,"2026-09-12":1,"2026-09-13":1,"2026-09-14":1,"2026-09-15":1,"2026-09-16":1,"2026-09-17":1,"2026-12-23":1,"2026-12-24":1,"2026-12-25":1,"2026-12-26":1,"2026-12-27":1,"2026-12-28":1,"2026-12-29":1,"2026-12-30":1,"2026-12-31":1,"2027-01-01":1,"2027-01-02":1,"2027-01-03":1,"2027-01-19":1,"2027-01-20":1,"2027-01-21":1,"2027-01-23":1,"2027-01-24":1,"2027-01-25":1,"2027-01-26":1,"2027-01-27":1,"2027-01-28":1,"2027-01-29":1};
       function classDateStr(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
       function isClassDay(d){
         if (NO_CLASS_DATES[classDateStr(d)]) return false;
@@ -7841,7 +7870,7 @@ window.__ensureSortable = function(cb){
         var wk = curWeekFor(c.term);
         for (var mi = 0; mi < 40 * slots.length; mi++){
           var d = meetingDate(c, mi); if (!d) return -1;
-          var w = Math.floor((d.getTime() - base.getTime()) / 6048e5) + 1;
+          var w = classWeekOrdinal(c.term, d); /* master34: 授業の週の序数で揃える */
           if (w === wk) return mi;
           if (w > wk) return -1;
         }
@@ -10760,6 +10789,10 @@ function __splitGrading(rows){
           var sessTotal = items.filter(function(x){ return x.kind === "s"; }).length;
           var slotsN = offeringSlots(c).length;
           var wkNow = curWeekFor(c.term);
+          /* master34: wkNow は授業の週の序数（休みの週を数えない）。
+             開催週の暦週との対応が要る判定（週テーマ型の序数と
+             meetingDate との比較）には、暦週の今週 calWkNow を使う */
+          var calWkNow = (function(){ var b = TERM_STARTS[c.term] ? parseDateStr(TERM_STARTS[c.term]) : null; if (!b) return wkNow; var n = new Date(); var t = new Date(n.getFullYear(), n.getMonth(), n.getDate()); var w = Math.floor(Math.round((t - b) / 86400000) / 7) + 1; return w < 1 ? 1 : w; })();
           var ord = -1; var curPart = null;
           /* 今週の回の判定（2026-12-07）：週番号＝回数とは決め打ちせず、学期開始日・
              その授業の曜日・全学休講日（NO_CLASS_DATES）と冬季休業を除いて、実際に
@@ -10776,14 +10809,14 @@ function __splitGrading(rows){
           if (__wkSlots.length >= 2 && sessTotal > 0 && sessTotal <= 16 && __wkBase){
             var __baseDow = (__wkBase.getDay() + 6) % 7;
             var __meetWeeks = 0;
-            for (var __w = 1; __w <= wkNow; __w++){
+            for (var __w = 1; __w <= calWkNow; __w++){
               var __has = false;
               for (var __si = 0; __si < __wkSlots.length; __si++){
                 var __off = (__wkSlots[__si].day - __baseDow + 7) % 7;
                 var __d = new Date(__wkBase.getFullYear(), __wkBase.getMonth(), __wkBase.getDate() + (__w - 1) * 7 + __off);
                 if (isClassDay(__d)){ __has = true; break; }
               }
-              if (__has){ __meetWeeks++; if (__w === wkNow) __themeMi = __meetWeeks - 1; }
+              if (__has){ __meetWeeks++; if (__w === calWkNow) __themeMi = __meetWeeks - 1; }
             }
           }
           function __weekCur(mi){
@@ -10798,7 +10831,7 @@ function __splitGrading(rows){
   }
   var __md = meetingDate(c, mi);
             if (!__md) return false;
-            return Math.floor(Math.round((__md.getTime() - __wkBase.getTime()) / 86400000) / 7) + 1 === wkNow;
+            return Math.floor(Math.round((__md.getTime() - __wkBase.getTime()) / 86400000) / 7) + 1 === calWkNow;
           } /* #309の部見出し分離をチームのplanItems描画へ移植（2026-12-06 15:40のチーム同期で planPartSplit 呼び出しが落ちたため復旧。plan-metaにp分類が無い科目は回の文言から部を見出しとして抜き出す）。 */
           var rows = items.map(function(it){
             if (it.kind === "p"){ var pp0 = planPartSplit(it.topic); curPart = pp0 ? pp0.part : it.topic; return ['<li class="sess plan-part"><span class="wn">部</span><span>' + esc(it.topic) + '</span></li>']; }
@@ -10885,7 +10918,7 @@ function __splitGrading(rows){
           '</ul>' +
           courseSchedHTML(c) +
           '<div class="panel"><div class="ph">成績評価</div>'+gradHtml+'</div>' +
-          '<div class="panel"><div class="ph">授業計画 <span class="weekpill">'+curWeekFor(c.term)+'週目</span></div>'+planHtml+
+          '<div class="panel"><div class="ph">授業計画 <span class="weekpill">'+(function(){ var __tot = sessionItems(c).length; var __wk = curWeekFor(c.term); return (__tot > 0 ? Math.min(__wk, __tot) : __wk); })()+'週目</span></div>'+planHtml+ /* master34: 週目は授業の週で数え、その科目の全回数を超えない */
             (geoAutos.some(function(d){ return d.code===code; }) /* master32: 記録がある科目だけ（OFFでも出す） */ ? '<p class="src-note" style="margin-top:10px;line-height:1.75">違ったらその回をタップで修正（本人記録が優先）<br>確定は不要</p>' : '') +
             '<p class="src-note" style="margin-top:8px">この授業は全'+sessionItems(c).length+'回です' + (function(){ var pi = planItems(c); var np = 0, nn = 0; pi.forEach(function(x){ if (x.kind === "p") np++; if (x.kind === "n") nn++; }); var t = ""; if (np) t += "。部の概要" + np + "件"; if (nn) t += (np ? "と" : "。") + "備考" + nn + "件"; if (t) t += "は授業回数に含めていません"; return t; })() + '。進行は休講・補講で前後します。各回をタップすると、その回だけの出欠を記録できます。</p>' + (planConf(c) === 'unresolved' ? '<p class="src-note" style="margin-top:8px">この科目はシラバスの記載形式のため、授業内容と開催回の対応が確定していません。出欠は開催順に記録されます。</p>' : '') + '</div>' +
           (function(){
@@ -18942,7 +18975,7 @@ function __splitGrading(rows){
          読めない・自分の版数以上でない場合は何も出さない（起動を
          妨げない）。自分の数値版数はパッケージ（master番号）
          ごとに単調増加させる。 */
-      window.__APP_VER_NUM = 33;
+      window.__APP_VER_NUM = 34;
       var UPD_STORE_URL = "https://apps.apple.com/app/id6847265705";
       var UPD_SNOOZE_KEY = "mikata-upd-snooze-v1";
       var updShownThisLaunch = false;
